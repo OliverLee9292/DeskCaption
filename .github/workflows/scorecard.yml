@@ -9,6 +9,7 @@ permissions: {}
 
 jobs:
   analysis:
+    if: ${{ !github.event.repository.private }} # it measures public repositories only
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
