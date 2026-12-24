@@ -21,8 +21,9 @@ It does not matter which of the four downloads you use. If you are not sure, ask
 
 ## Get a commercial license
 
-1. Write to the author. The address is on the [GitHub profile](https://github.com/OliverLee9292). Please do not use a public issue for this.
-2. Say who you are, in which country, which edition you want to use, on how many PCs, and what for.
+1. Open an issue with the form [Commercial license](https://github.com/OliverLee9292/DeskCaption/issues/new?template=commercial.yml). It asks for the edition and the number of PCs. Everybody can read it, so leave out
+   names and addresses.
+2. The author answers there and agrees with you on a private way to go on. There you say who you are, in which country, and what you want to use it for.
 3. You get a price and a written agreement. Your license begins with the agreement, so please wait for it before you use DeskCaption at work. If you
    want to try it first, ask for that too.
 

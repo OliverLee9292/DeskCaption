@@ -2,7 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: Use in a company
     url: https://github.com/OliverLee9292/DeskCaption/blob/main/COMMERCIAL.md
-    about: Business use needs a commercial license. This page says for whom, and how to get one. Please do not use a public issue.
+    about: Business use needs a commercial license. This page says for whom, and how to get one.
   - name: Security problem
     url: https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately
     about: Please do not open an issue. Use "Report a vulnerability" on the Security tab of this repository; only the maintainers can read it.

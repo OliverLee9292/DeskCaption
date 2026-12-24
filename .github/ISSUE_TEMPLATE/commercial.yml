@@ -1,0 +1,31 @@
+name: Commercial license · 상업용 라이선스
+description: You want to use DeskCaption for a business. 회사 업무에 쓰려는 경우.
+title: "Commercial license"
+labels: [commercial]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everybody can read this issue. Leave out the names of your company and of people, and e-mail addresses. The author answers here and agrees with you on a private way to go on.
+
+        이 이슈는 누구나 볼 수 있습니다. 회사와 사람의 이름, 이메일 주소는 적지 마세요. 저작자가 여기에 답하고, 비공개로 이어 갈 방법을 정합니다.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition · 쓰려는 판
+      options:
+        - For one PC · 개인용
+        - Server for a team · 서버용
+        - Both, or not sure yet · 둘 다 또는 아직 모름
+    validations:
+      required: true
+  - type: input
+    id: pcs
+    attributes:
+      label: About how many PCs · 대략의 PC 수
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Questions · 묻고 싶은 것
