@@ -53,7 +53,7 @@
   두 번호는 어느 언어의 Windows에서나 Administrators와 SYSTEM을 뜻합니다. `(OI)(CI)`는 안의 파일까지 권한을 물려줍니다. 빠뜨리면 아무도 파일을 열 수
   없게 됩니다. 되돌리려면 `icacls D:\DeskCaption /reset /T`를 실행하세요.
 - `server\config.json`, `server\certs\`, `server\data\`는 어디에도 공개하지 마세요. `.gitignore`에 들어 있습니다.
-- 초대 코드, `DeskCaption.invite`, `make-client`로 만든 폴더는 비밀번호처럼 다루세요.
+- 초대 코드, `DeskCaption.invite`, `clients\` 안의 폴더는 비밀번호처럼 다루세요.
 - 서비스는 LocalSystem으로 돌아갑니다. 권한이 더 적은 계정으로도 될 것으로 보이지만 시험하지는 않았습니다. 그 계정은 폴더와 Python을 읽고 `server\`에
   쓸 수 있어야 합니다. `install-service.cmd` 뒤에: `icacls D:\DeskCaption /grant "<계정>:(OI)(CI)RX"`,
   `icacls D:\DeskCaption\server /grant "<계정>:(OI)(CI)M"`, `runtime\nssm.exe set DeskCaption ObjectName <계정> <비밀번호>`

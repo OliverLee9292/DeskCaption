@@ -23,18 +23,20 @@ hour, most of it downloads.
 | Graphics card | NVIDIA with 8 GB or more; 16 GB leaves room for other programs. Driver 580 or newer. Setup also accepts cards from 4 GB on and drivers from 528 on, with slower or simpler parts. |
 | Without such a card | Everything runs on the processor. That is enough for one or two PCs, with captions some seconds late. |
 | Memory, disk | 16 GB, 20 GB free |
-| Python | 3.11, 3.12 or 3.13 (64-bit): `winget install Python.Python.3.13`, or from python.org. Installing it for your account only is fine. |
+| Python | 3.11, 3.12 or 3.13 (64-bit). `install.cmd` offers to install it for your account if it is missing; you can also get it from [python.org](https://www.python.org/downloads/windows/). |
 | Network | The apps connect to one port, 18443/TCP. Setup needs the internet, the running server does not. |
 
 ## Install
 
-1. Download `DeskCaption-Server-en.zip` from the [latest release](../../../../releases/latest) and extract it to a place where it can stay, for
-   example `D:\DeskCaption`. A copy of the source code works the same way.
-2. Double-click `install.cmd`.
+1. Download [`DeskCaption-Server-en.zip`](../../../../releases/latest/download/DeskCaption-Server-en.zip). Right-click it, choose **Extract All** and a
+   place where it can stay, for example `D:\DeskCaption`. The files do not work inside the ZIP file.
+2. Double-click `install.cmd` in the extracted folder. If Windows says that it protected your PC: **More info → Run anyway**, because the download is
+   not signed yet.
 
-It creates `server\.venv`, installs the packages (versions and hashes are fixed in `server\requirements*.txt`) and starts
+It installs Python if the PC has none, creates `server\.venv`, installs the packages (versions and hashes are fixed in `server\requirements*.txt`) and starts
 `deskcaption-server setup`. Setup looks at your hardware, asks for the address and the language to translate into, shows what it will download
-and does the rest:
+and does the rest. Press Enter to take the answer in brackets. The address goes into every invite: ask whoever looks after your network to reserve it for this
+PC, because a new address means new invites for everybody.
 
 ```
 This PC: NVIDIA GeForce RTX 4070, driver 581.29, 11200 of 12282 MB free; 32 GB memory; 16 processor threads
@@ -48,12 +50,19 @@ Needed (files that are here are checked, which can take a minute):
 Download 7.3 GB to D:\DeskCaption? [Y/n]
 ```
 
-At the end it recognizes and translates one sentence, and prints an invite code.
+At the end it recognizes and translates one sentence. Then it asks whether to [start the server with Windows](#start-it-with-windows). After that, you can
+[invite people](#hand-out-the-app).
+
+A copy of the source code works too: `scripts\install_server.ps1`, then `scripts\install_service.ps1`. There setup ends with an invite code.
 
 If it stops for any reason, start it again. It continues downloads where they stopped, and keeps the settings, the invites and the certificate.
 
-The command for everything else is `server\.venv\Scripts\deskcaption-server.exe`. This guide writes `deskcaption-server` for it. In PowerShell you
-can shorten it for the open window: `Set-Alias deskcaption-server .\server\.venv\Scripts\deskcaption-server.exe`
+**Commands** for everything else: open the server's folder in File Explorer, click the address bar, type `powershell` and press Enter. This guide writes
+`deskcaption-server` for the program `server\.venv\Scripts\deskcaption-server.exe`. To use the short name in the open window:
+
+```powershell
+Set-Alias deskcaption-server .\server\.venv\Scripts\deskcaption-server.exe
+```
 
 `install.cmd` hands its options on to setup:
 
@@ -72,15 +81,16 @@ To try the server in the open window: `deskcaption-server run`. Ctrl+C stops it.
 
 ## Start it with Windows
 
-Double-click `install-service.cmd` and agree when Windows asks for administrator rights.
+`install.cmd` offers this at the end. To do it later, double-click `install-service.cmd`. Windows asks for administrator rights.
 
 It registers the service `DeskCaption`, which starts with the PC and starts again after an error, and opens the port in Windows Firewall. With
-`install-service.cmd -FirewallProfile Domain,Private` the port is open only on those kinds of network. The program that runs the service is
+`.\install-service.cmd -FirewallProfile Domain,Private` the port is open only on those kinds of network. The program that runs the service is
 [NSSM](https://nssm.cc) 2.24; it is downloaded and accepted only with the known SHA-256. On a PC without internet, name your copy:
-`install-service.cmd -Nssm C:\folder\nssm.exe`.
+`.\install-service.cmd -Nssm C:\folder\nssm.exe`.
 
 It also takes away the access of other users of this PC to the whole folder. The service runs with full rights, so whoever could change a file
-here would control the PC. Administrators keep their access, and so does the account that agreed to Windows' question.
+here would control the PC. Administrators keep their access, and so does the account that agreed to Windows' question. So sign in with an administrator
+account for the setup: if somebody else types an administrator's password for you, your own account cannot open this folder and `invite.cmd` any more.
 
 Wait a minute, then check everything:
 
@@ -95,14 +105,18 @@ It prints one line for each part, and what to do when a part is not right.
 The app is in the download, `DeskCaption.exe`, and setup has already published it on your server, so the apps update from there. Use one of these
 ways to hand it out:
 
-- **A folder.** `deskcaption-server make-client E:\share\Research` makes a folder with the app and an invite. Users start the exe in it and are
-  connected. Everyone with this folder shares one invite.
-- **A code per person.** `deskcaption-server invite --name "Kim"` prints a code. The user starts the app, chooses the team server and pastes the
-  code.
+- **A folder.** Double-click `invite.cmd` and type a name. It makes a folder with the app and an invite in `clients\`. Give that person a copy of the
+  whole folder; they open the app in it and click **Connect**. The code is already filled in. For a group, use one name for all: everyone with this folder shares the invite. To make
+  the folder somewhere else: `deskcaption-server make-client E:\share\Research`.
+- **A code per person.** `deskcaption-server invite --name "Kim"` prints a code. Send it with `DeskCaption.exe` from the server's folder. The user opens the app,
+  clicks **I have an invite to a team server**, pastes the code and clicks **Connect**.
+
+The app shows the original text first. For translations, users click **Translate** in the caption window or press Ctrl+T.
 
 An invite gives access. Send it the way you send a password. [Revoke it](operations.md#invites) when it is no longer needed.
 
-The exe is not signed, so Windows may show *"Windows protected your PC"* the first time: **More info → Run anyway**. If your organization has a
+The exe is not signed, so Windows may show *"Windows protected your PC"* the first time: **More info → Run anyway**. On a PC with Smart App Control it
+[does not start](personal.md#if-the-browser-or-windows-stops-the-file). If your organization has a
 code-signing certificate, sign the exe and publish that file: `deskcaption-server publish-app signed\DeskCaption.exe`. For folders:
 `make-client FOLDER --exe signed\DeskCaption.exe`.
 
@@ -110,22 +124,23 @@ code-signing certificate, sign the exe and publish that file: `deskcaption-serve
 
 1. `Test-NetConnection 192.168.0.10 -Port 18443` must say `TcpTestSucceeded : True`.
 2. Start the app and play a video with speech. The caption appears within about a second after each sentence.
-3. Switch translation on. New sentences get their translation below them.
+3. Click **Translate**. New sentences get their translation below them.
 
 If not: [troubleshooting.md](troubleshooting.md).
 
 ## Update
 
 1. Stop the service. In PowerShell as administrator: `Stop-Service DeskCaption`
-2. Extract the new download over the folder. Your settings, invites, certificate and models are not in it and stay as they are.
-3. `install.cmd`, then `install-service.cmd`, which also starts the service.
+2. Extract the new download to another place. Copy everything inside its folder `DeskCaption-Server` into the server's folder, the one with `install.cmd`, and agree
+   to replace the files. Your settings, invites, certificate and models are not in the download and stay as they are.
+3. Double-click `install.cmd` and agree at the end when it asks about starting with Windows. That starts the service again.
 
 Setup downloads only what changed, and publishes the new app. The apps connect again by themselves, and every app asks its user at its next
 start whether to update.
 
 **After a new graphics driver,** run `install.cmd` again, and restart the service if setup changed something.
 
-**Back to the version before:** extract that version's download over the folder and run the same two files. Apps that were updated already keep
+**Back to the version before:** do the same with that version's download. Apps that were updated already keep
 working, because the [protocol](../protocol.md) stays compatible.
 
 ## Install without internet

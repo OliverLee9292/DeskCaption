@@ -29,7 +29,7 @@ is running. `--no-models` leaves that out. It ends with code 1 if there is a pro
 | Task | Command |
 |---|---|
 | New invite code | `deskcaption-server invite --name "Kim"` |
-| Folder with the app and an invite | `deskcaption-server make-client E:\share\Research` |
+| Folder with the app and an invite | double-click `invite.cmd`, or `invite.cmd Anna "Kim Minsu"`; in another place: `deskcaption-server make-client E:\share\Research` |
 | Who has one, and when it was last used | `deskcaption-server invites` |
 | End one | `deskcaption-server revoke "Kim"` |
 

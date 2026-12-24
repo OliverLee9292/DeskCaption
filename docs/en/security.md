@@ -53,7 +53,7 @@ access of its own. The exception is a shared `token` in the settings: `publish-a
   The two numbers are Administrators and SYSTEM in every language of Windows. `(OI)(CI)` passes the rights on to the files; without it nobody could
   open them any more. The way back: `icacls D:\DeskCaption /reset /T`.
 - Never publish `server\config.json`, `server\certs\` and `server\data\`; `.gitignore` leaves them out.
-- Treat invite codes, `DeskCaption.invite` and folders from `make-client` like passwords.
+- Treat invite codes, `DeskCaption.invite` and the folders in `clients\` like passwords.
 - The service runs as LocalSystem. A separate account with fewer rights should work too (not tested). It must be able to read the folder and Python, and
   to write to `server\`. After `install-service.cmd`: `icacls D:\DeskCaption /grant "<account>:(OI)(CI)RX"`,
   `icacls D:\DeskCaption\server /grant "<account>:(OI)(CI)M"`, `runtime\nssm.exe set DeskCaption ObjectName <account> <password>`.

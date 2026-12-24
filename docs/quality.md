@@ -7,8 +7,10 @@ Where people have to look, the table says so. What could not be checked yet is a
 
 | Has to be true | Checked by |
 |---|---|
+| A PC without anything gets from the double click to the first caption in five minutes, with a line of 3 MB/s or faster, by clicking only the suggested buttons | by hand before a release. 2026-12-24: 3 minutes 11 seconds to **Start captions**, of which the download of 0.5 GB took 3 minutes |
+| Someone who has never seen it finds the download, gets past the warnings and invites a colleague with the first page and the guides alone | by reading them in that role before a release; no real new user has done it yet |
 | Four downloads that say what they are for: personal or server, English or Korean | `scripts/package.ps1` makes them from one commit |
-| Every download works right after it was unpacked, also in a folder with spaces and Korean letters | `scripts/test_package.ps1`: draws every window of both apps, installs both servers, sets one up with real models and connects two simulated PCs |
+| Every download works right after it was unpacked, also in a folder with spaces and Korean letters | `scripts/test_package.ps1`: draws every window of both apps, installs both servers, sets one up with real models, invites somebody and connects two simulated PCs. It also opens the files as from inside a ZIP file and an update extracted one folder too deep |
 | The personal app is one file that installs for one user, and nothing is left when it is removed | `scripts/test_install.ps1`: installs it, starts it, installs over it while it runs, removes it. UI tests go through its setup |
 | English and Korean are complete, in the app, the commands and the documents | tests: no text of the app or a command lacks one language. `scripts/check_repo.py`: every page has as many headings, table rows and examples in both. People read whether they say the same |
 | No dead link inside the repository, no wrong file name | `scripts/check_repo.py`. It does not open links to other websites |
@@ -100,4 +102,5 @@ Said openly, because nobody should find out by surprise:
 - `install-service.cmd` from beginning to end on a fresh PC
 - The windows with a real screen reader and somebody who needs one
 - Releases are not signed with a Windows certificate
+- What Edge, Chrome and Windows show for a file that was really downloaded from a release: the guide has the words from their own language files and help pages
 - Meetings with several voices, music or bad telephone sound: the benchmark has clear, read sentences

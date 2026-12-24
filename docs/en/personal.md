@@ -4,6 +4,7 @@
 
 - [What your PC needs](#what-your-pc-needs)
 - [Install](#install)
+- [If the browser or Windows stops the file](#if-the-browser-or-windows-stops-the-file)
 - [Where captions are made](#where-captions-are-made)
 - [How setup chooses, downloads and tests models](#how-setup-chooses-downloads-and-tests-models)
 - [Install without internet](#install-without-internet)
@@ -15,8 +16,8 @@
 ## What your PC needs
 
 - Windows 10 or 11, 64-bit. .NET Framework 4.8 is part of Windows 11, and of Windows 10 since version 1903.
-- No administrator rights, with one exception: models on this PC need Microsoft's Visual C++ runtime. If it is missing, the app installs it
-  and Windows asks for permission.
+- No administrator rights, with one exception: models on this PC need Microsoft's Visual C++ runtime, which most PCs have. If it is missing, the last page of
+  setup says so: click **Install** and agree. Without the rights, ask your administrator, or use an API key instead.
 
 For models on this PC:
 
@@ -34,25 +35,43 @@ With an API key or a team server, any PC with Windows 10 or 11 is enough.
 
 ## Install
 
-1. Download `DeskCaption-Personal-en.exe` and `SHA256SUMS.txt` from the [latest release](../../../../releases/latest).
-2. Check the file. In PowerShell, this must print the value that `SHA256SUMS.txt` has for it:
+1. Download [`DeskCaption-Personal-en.exe`](../../../../releases/latest/download/DeskCaption-Personal-en.exe) and open it. The browser and Windows may
+   [stop the file](#if-the-browser-or-windows-stops-the-file) first.
+2. Choose where captions are made. **Next**
+3. Check the spoken language and the language to translate into. **Download**
+4. Wait for the download, or enter your API key or invite code. Speech is downloaded first, so captions can start while the translation model
+   is still on its way. Setup goes on by itself; if you used another window meanwhile, click **Next**.
+5. The app checks everything with a short built-in recording. **Start captions**, then play something.
 
-   ```powershell
-   (Get-FileHash .\DeskCaption-Personal-en.exe).Hash.ToLower()
-   ```
-
-3. Put it into a folder without other downloaded files and start it there. Releases are not signed yet, so Windows may show
-   *Windows protected your PC*. If the value in step 2 was right, choose **More info**, then **Run anyway**. The app installs itself for your
-   Windows account only.
-4. Choose where captions are made, the spoken language, and the language to translate into.
-5. Wait for the download, or enter your API key or invite code. Speech is downloaded first, so captions can start while the translation model
-   is still on its way.
-6. The app checks everything with a short built-in recording. Then play something.
+The app installs itself for your Windows account only, with a shortcut on the desktop and in the Start menu. You can delete the file you downloaded.
 
 <img src="../images/setup.en.png" width="520" alt="First page of the setup: captions on this PC or with an API key, and a link for people with an invite to a team server">
 
 The English and the Korean download are the same program. They differ in the language they start with, which you can change under
 **Settings → General**.
+
+## If the browser or Windows stops the file
+
+DeskCaption is new and its releases are not signed yet. Browsers and Windows warn about every program like that, whatever it does. The words differ a
+little between versions.
+
+| You see | Click |
+|---|---|
+| **Edge:** the file *isn't commonly downloaded* | **⋯** beside the file → **Keep** → **Show more** → **Keep anyway** |
+| **Chrome:** *Suspicious download blocked* | the warning → **Download suspicious file** |
+| **Windows:** *Windows protected your PC* | **More info** → **Run anyway** |
+| **Windows 11:** *Smart App Control blocked* the app | Nothing helps for now. Smart App Control has no exceptions for single programs, so DeskCaption runs on such a PC only when its releases are signed. Please do not switch it off for this app. [Windows live captions](https://support.microsoft.com/en-us/windows/use-live-captions-to-better-understand-audio-b52da59c-14b8-4031-aeeb-f6a47e6055df) are built in: Windows key + Ctrl + L. |
+| **A company PC:** blocked by your organization or its virus scanner | Ask your administrator to allow the file. |
+
+**To be sure that you have the real file,** compare its SHA-256 with the one in `SHA256SUMS.txt` on the page of the
+[release](../../../../releases/latest). In the folder with the download:
+
+```powershell
+(Get-FileHash .\DeskCaption-Personal-en.exe).Hash.ToLower()
+```
+
+With the [GitHub CLI](https://cli.github.com), `gh attestation verify DeskCaption-Personal-en.exe -R OliverLee9292/DeskCaption` shows that GitHub built the
+file from this source code. On a PC where others can put files into your download folder, move the file to a folder of its own before you open it.
 
 ## Where captions are made
 
@@ -64,7 +83,8 @@ Nothing leaves the PC, and there is nothing to pay. The models are downloaded on
 
 ### With your own API key
 
-For PCs that are too slow for models of their own.
+For PCs that are too slow for models of their own. An API key is an access code that you get on the website of an online service, usually for money. Setup has
+a link to the page.
 
 | Service | Speech | Translation |
 |---|---|---|
@@ -144,7 +164,7 @@ The windows are made for screen readers too. If something is hard to use with yo
 - **Protected or exclusive sound.** Some players use the sound device alone or play protected (DRM) content. Windows may then give other programs
   silence.
 - **One mixed sound.** Everything the PC plays is captioned together. There are no speaker names.
-- **Security software.** Smart App Control and some company policies block unsigned programs, including the model programs the app downloads. Do
-  not switch them off for this app. Use an API key or a team server, or ask your administrator.
+- **Security software.** Smart App Control and some company policies block the app or the model programs it downloads, because they are not signed.
+  [What to do](#if-the-browser-or-windows-stops-the-file)
 
 Something does not work? [troubleshooting.md](troubleshooting.md)

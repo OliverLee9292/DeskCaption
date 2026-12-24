@@ -24,8 +24,8 @@ The first public release. The numbers start at 2.0.0 because version 1 was a pri
 ### The server
 
 - One graphics card gives captions and translations to many PCs. Every PC chooses its own language to translate into.
-- Setup with a double click, a check of every part (`doctor`), a service that starts with Windows, metrics for monitoring.
-- Invites for every person, which can be revoked one by one. `make-client` prepares a folder with the app and an invite.
+- Setup with a double click, which also installs Python if it is missing, a check of every part (`doctor`), a service that starts with Windows, metrics for monitoring.
+- Invites for every person, which can be revoked one by one. `invite.cmd` asks for a name and makes a folder with the app and an invite.
 - Runs without an NVIDIA card too, slower.
 
 ### Both

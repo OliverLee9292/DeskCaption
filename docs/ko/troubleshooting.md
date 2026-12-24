@@ -2,7 +2,7 @@
 
 [English](../en/troubleshooting.md)
 
-서버 쪽 문제는 `deskcaption-server doctor`부터 실행해 보세요. 대부분의 문제와 해결 방법을 알려 줍니다. 로그는 서버의 `server\logs\server.log`와 각
+서버 쪽 문제는 `deskcaption-server doctor`부터 실행해 보세요([어디에 적는지](server.md#설치)). 대부분의 문제와 해결 방법을 알려 줍니다. 로그는 서버의 `server\logs\server.log`와 각
 PC의 `%LOCALAPPDATA%\DeskCaption\app.log`에 있습니다.
 
 ## 앱
@@ -14,7 +14,7 @@ PC의 `%LOCALAPPDATA%\DeskCaption\app.log`에 있습니다.
 | PC가 음소거 상태 | 음소거를 푸세요. 소리는 작아도 됩니다. |
 | 다른 장치에서 소리가 남 | 앱은 Windows의 기본 재생 장치를 듣고, 다른 장치에서만 소리가 나면 그쪽으로 바꿉니다. **설정 → 소리**에서 장치를 직접 골랐다면 지금 소리가 나는 장치나 *자동*으로 바꾸세요. |
 | 음악만 나오거나 조용함 | 말소리가 있어야 자막이 나옵니다. |
-| 서버에 일이 밀림 | `/health`의 `asr_queue`가 늘어납니다. [서버 설정](configuration.md#문장이-끝나는-곳)을 보세요. |
+| 팀 서버에 일이 밀림 | 서버 관리자에게 알려 주세요. `/health`의 `asr_queue`가 늘어납니다. [서버 설정](configuration.md#문장이-끝나는-곳)을 보세요. |
 
 ### 이 PC의 모델로 쓰는데 자막이 늦음
 
@@ -38,12 +38,13 @@ PC의 `%LOCALAPPDATA%\DeskCaption\app.log`에 있습니다.
 |---|---|
 | 서버가 꺼져 있음 | 서버에서 `Get-Service DeskCaption`을 실행하고 `server\logs\service.err.log`를 보세요. |
 | 방화벽 | PC에서 `Test-NetConnection 192.168.0.10 -Port 18443`을 실행하면 `TcpTestSucceeded : True`가 나와야 합니다. 서버의 방화벽 규칙과 네트워크 종류를 확인하세요. 회사 보안 프로그램에 방화벽이 따로 있을 수도 있습니다. |
-| 서버의 주소나 인증서가 바뀜 | 새 초대가 필요합니다. |
-| *서버 사용자가 많습니다* | `max_sessions`를 늘리세요. |
+| 서버의 주소나 인증서가 바뀜 | 새 초대가 필요합니다. 서버에서 `invite.cmd`를 열고 전에 쓰지 않은 이름을 적으세요. |
+| *서버 사용자가 많습니다* | 서버의 `server\config.json`에서 첫 `{` 뒤에 `"max_sessions": 12,`를 넣고, 관리자 PowerShell에서 `Restart-Service DeskCaption`을 실행하세요. [설정 전체](configuration.md#설정-항목) |
 
 ### 새 코드를 달라고 함
 
-초대가 취소됐거나 서버의 데이터가 새로 만들어졌습니다. `deskcaption-server invite --name ...`으로 새로 만드세요.
+초대가 취소됐거나 서버의 데이터가 새로 만들어졌습니다. 서버에서 `invite.cmd`로 새로 만드세요. 전에 쓰지 않은 이름이어야
+합니다. 예: `홍길동 2`
 
 ### 업데이트를 권하지 않음
 
@@ -52,10 +53,15 @@ PC의 `%LOCALAPPDATA%\DeskCaption\app.log`에 있습니다.
 - 앱은 켤 때 확인합니다. 닫았다가 다시 여세요.
 - 업데이트하지 못한 이유는 `app.log`에 있습니다.
 
-### Windows나 백신 프로그램이 경고함
+### 브라우저, Windows, 백신 프로그램이 파일을 막음
 
-새로 나온 프로그램이고 서명이 없어서 그렇습니다. **추가 정보 → 실행**을 누르세요. 회사 전체에 나눠 준다면 [앱에 서명](server.md#앱-나눠-주기)하거나 보안
-프로그램에서 허용하세요.
+새로 나온 프로그램이고 아직 서명이 없어서 그렇습니다. Edge, Chrome, Windows에서 [무엇을 누르는지](personal.md#브라우저나-windows가-파일을-막을-때) 보세요.
+회사 전체에 나눠 준다면 [앱에 서명](server.md#앱-나눠-주기)하거나 보안 프로그램에서 허용하세요.
+
+### 'ZIP 파일 안에서 바로 열었습니다'
+
+Windows는 ZIP 파일에서 연 파일 하나만 꺼내므로 앱이 옆에 있던 초대를 찾지 못합니다. ZIP 파일을 오른쪽 클릭해 **압축 풀기**를 고르고, 풀린 폴더에서 앱을
+여세요.
 
 ## 서버를 설치할 때
 

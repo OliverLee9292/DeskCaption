@@ -13,6 +13,11 @@ Video calls, webinars, videos. On your own hardware, without an account.
 
 **English** · [한국어](README.ko.md)
 
+<a href="../../releases/latest/download/DeskCaption-Personal-en.exe"><img src="docs/images/download.en.svg" height="52" alt="Download DeskCaption for Windows"></a>
+
+<sub>2.4 MB · Windows 10 and 11 · no administrator rights on most PCs · free for noncommercial use<br>
+<a href="#one-pc">Setup in three steps</a> · <a href="#a-team">Server for a team</a></sub>
+
 <img src="docs/images/demo.en.gif" width="820" alt="A video call. Sentences in Spanish, Japanese, English and Korean appear in the caption window while they are spoken, each followed by its English translation.">
 
 <sub>The real caption window with sample sentences, as fast as on a PC without a graphics card (<a href="docs/benchmarks.md">measured</a>).</sub>
@@ -21,16 +26,45 @@ Video calls, webinars, videos. On your own hardware, without an account.
 
 ## Download
 
-Pick one. Every release has the same four files.
+Every release has the same four files. The two languages are the same program, and you can change the language in the app.
 
 | | English | 한국어 |
 |---|---|---|
 | **For one PC**<br>one small app; models on the PC, or your own API key | [`DeskCaption-Personal-en.exe`](../../releases/latest/download/DeskCaption-Personal-en.exe) | [`DeskCaption-Personal-ko.exe`](../../releases/latest/download/DeskCaption-Personal-ko.exe) |
 | **For a team**<br>a server on one PC, best with a graphics card, and the app for everybody | [`DeskCaption-Server-en.zip`](../../releases/latest/download/DeskCaption-Server-en.zip) | [`DeskCaption-Server-ko.zip`](../../releases/latest/download/DeskCaption-Server-ko.zip) |
 
-Windows 10 or 11, 64-bit. The app needs no administrator rights. Hashes are in `SHA256SUMS.txt` next to the files.
+Windows 10 or 11, 64-bit. Hashes are in `SHA256SUMS.txt` next to the files.
 
 **Free for personal and other noncommercial use.** Use for a business needs a [commercial license](COMMERCIAL.md).
+
+## Quick start
+
+### One PC
+
+1. [**Download the app**](../../releases/latest/download/DeskCaption-Personal-en.exe) and open it. It is new and not signed yet, so you have to confirm that, first in the browser
+   and then in Windows:
+   - **Edge:** ⋯ beside the file → **Keep** → **Show more** → **Keep anyway**. **Chrome:** **Download suspicious file**.
+   - **Windows:** **More info** → **Run anyway**. Is there no such choice? [Why, and what to do](docs/en/personal.md#if-the-browser-or-windows-stops-the-file)
+2. Click **Next**, then **Download**. This gets the AI models, the files that turn speech into text and translate it. Setup has already chosen the ones
+   that suit your PC.
+3. Click **Start captions** and play something.
+
+The models are 1.9 GB, once. Captions can start after the first 0.5 GB, which takes three minutes at 3 MB/s. If your PC is too slow for them, you can use a
+paid online service with an access code (API key) instead. The app installs itself with a shortcut on the desktop, so you can delete the file you
+downloaded. [Guide for one PC](docs/en/personal.md)
+
+### A team
+
+1. Choose a PC that is always on, best with an NVIDIA card with 8 GB or more. Without one it serves one or two PCs.
+2. Extract [the server download](../../releases/latest/download/DeskCaption-Server-en.zip) there and double-click `install.cmd`.
+   It installs Python if the PC has none, downloads and tests the models, and starts the server with Windows if you agree. Press Enter where the suggested
+   answer is right. The address of this PC in your network must not change later, because it is part of every invite.
+3. Double-click `invite.cmd` and type a name, for example Anna. Give Anna a copy of the folder it makes.
+
+Anna opens the app in that folder and clicks **Connect**. [Guide for the server](docs/en/server.md)
+
+> Version 2.0 of the server has been tested with real models on a processor. On a graphics card only its private predecessor has run, for a month.
+> Setup tries everything on your card before it finishes. [What was tested](docs/en/server.md#what-was-tested)
 
 ## Why DeskCaption
 
@@ -44,32 +78,6 @@ Windows 10 or 11, 64-bit. The app needs no administrator rights. Hashes are in `
 - **Setup that ends with a test.** It looks at the hardware, downloads what suits it, and recognizes a recording before it says that it is ready.
 - **Save captions** as text, subtitles (SRT) or Markdown.
 
-## Quick start
-
-### One PC
-
-1. Download the app and start it. It is not signed yet, so Windows may ask: **More info → Run anyway**. [Check the file first](docs/en/personal.md#install)
-2. Choose where captions are made and which language to translate into.
-3. Play something.
-
-With models on the PC, the first start downloads 0.5 GB for captions, and 1.4 GB more for translation. [Guide for one PC](docs/en/personal.md)
-
-### A team
-
-1. Choose a PC that is always on, best with an NVIDIA card with 8 GB or more. Without one it serves one or two PCs.
-2. Install Python on it, unless it has 3.11, 3.12 or 3.13: `winget install Python.Python.3.13`
-3. Extract the server download there. Double-click `install.cmd`, then `install-service.cmd`.
-4. Give everybody an invite:
-
-   ```powershell
-   server\.venv\Scripts\deskcaption-server.exe make-client C:\DeskCaption-for-Anna
-   ```
-
-Anna opens the app in that folder and gets captions. [Guide for the server](docs/en/server.md)
-
-> Version 2.0 of the server has been tested with real models on a processor. On a graphics card only its private predecessor has run, for a month.
-> Setup tries everything on your card before it finishes. [What was tested](docs/en/server.md#what-was-tested)
-
 ## Which way suits you
 
 | | On this PC | Your API key | Team server |
@@ -77,7 +85,7 @@ Anna opens the app in that folder and gets captions. [Guide for the server](docs
 | **For** | one person, private | PCs too slow for models | a group with one shared graphics card |
 | **Leaves the PC** | nothing | speech and sentences, to the service you choose | the sound the PC plays, encrypted, to your server only |
 | **Costs** | nothing | about $0.04 to $0.27 for an hour of speech, translation extra | the server PC |
-| **Needs** | 4 cores and 12 GB of memory, or a graphics card with 4 GB | an internet connection | one PC that is always on, best with an NVIDIA card, and Python |
+| **Needs** | 4 cores and 12 GB of memory, or a graphics card with 4 GB | an internet connection | one PC that is always on, best with an NVIDIA card |
 
 ## How good and how fast
 

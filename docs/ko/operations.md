@@ -29,7 +29,7 @@ FAIL  llama.cpp: ggml-cuda.dll 파일이 없습니다. 백신 프로그램이 �
 | 할 일 | 명령 |
 |---|---|
 | 새 초대 코드 | `deskcaption-server invite --name "김민수"` |
-| 앱과 초대가 든 폴더 | `deskcaption-server make-client E:\공유\리서치팀` |
+| 앱과 초대가 든 폴더 | `invite.cmd`를 더블클릭하거나 `invite.cmd 김민수 이영희`. 다른 곳에 만들려면 `deskcaption-server make-client E:\공유\리서치팀` |
 | 누가 받았고 마지막으로 언제 썼는지 | `deskcaption-server invites` |
 | 취소 | `deskcaption-server revoke "김민수"` |
 

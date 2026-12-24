@@ -2,7 +2,7 @@
 
 [한국어](../ko/troubleshooting.md)
 
-On the server, start with `deskcaption-server doctor`. It names most problems and their fix. The logs are `server\logs\server.log` on the server and
+On the server, start with `deskcaption-server doctor` ([where to type it](server.md#install)). It names most problems and their fix. The logs are `server\logs\server.log` on the server and
 `%LOCALAPPDATA%\DeskCaption\app.log` on the PC.
 
 ## The app
@@ -14,7 +14,7 @@ On the server, start with `deskcaption-server doctor`. It names most problems an
 | The PC is muted | Unmute it. A low volume is enough. |
 | The sound plays on another device | The app listens to the default playback device of Windows and changes to another one when only that one plays. If you chose a device under **Settings → Sound**, choose the one you hear, or *Automatic*. |
 | Music or silence | Only speech gives captions. |
-| The server has too much to do | `asr_queue` in `/health` rises. See [configuration.md](configuration.md#where-a-sentence-ends). |
+| The team server has too much to do | Tell whoever runs it: `asr_queue` in `/health` rises. See [configuration.md](configuration.md#where-a-sentence-ends). |
 
 ### Captions come late, with models on this PC
 
@@ -38,12 +38,13 @@ On the server, start with `deskcaption-server doctor`. It names most problems an
 |---|---|
 | The server does not run | On the server: `Get-Service DeskCaption`, then `server\logs\service.err.log` |
 | A firewall | On the PC: `Test-NetConnection 192.168.0.10 -Port 18443` must say `TcpTestSucceeded : True`. Check the rule on the server and the type of its network. Security software of the organization may have its own firewall. |
-| The address or certificate of the server changed | The user needs a new invite. |
-| *The server is full* | Raise `max_sessions`. |
+| The address or certificate of the server changed | The user needs a new invite: `invite.cmd` on the server, with a name that was not used before. |
+| *The server is full* | On the server, add `"max_sessions": 12,` after the first `{` in `server\config.json`, then `Restart-Service DeskCaption` in PowerShell as administrator. [All settings](configuration.md#reference) |
 
 ### It asks for a new code
 
-The invite was revoked, or the server got new data. `deskcaption-server invite --name ...` makes a new one.
+The invite was revoked, or the server got new data. Make a new one on the server with `invite.cmd`, under a
+name that was not used before, for example `Anna 2`.
 
 ### No offer to update
 
@@ -51,10 +52,15 @@ The invite was revoked, or the server got new data. `deskcaption-server invite -
 - The app looks when it starts. Close it and open it again.
 - `app.log` says why an update was not taken.
 
-### Windows or a virus scanner warns
+### The browser, Windows or a virus scanner stops the file
 
-The exe is new and not signed: **More info → Run anyway**. For a whole organization, [sign it](server.md#hand-out-the-app) or let your security
-software allow it.
+The app is new and not signed yet. [What to click](personal.md#if-the-browser-or-windows-stops-the-file) in Edge, Chrome and Windows. For a whole
+organization, [sign it](server.md#hand-out-the-app) or let your security software allow it.
+
+### "You opened this inside a ZIP file"
+
+Windows takes only the file you open out of a ZIP file, so the app cannot see the invite beside it. Right-click the ZIP file, choose **Extract All**, and open
+the app in the extracted folder.
 
 ## Setup of the server
 
