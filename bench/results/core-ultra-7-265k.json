@@ -1,0 +1,400 @@
+{
+ "hardware": {
+  "graphics": [
+   "NVIDIA GeForce RTX 5080",
+   "Intel(R) Graphics"
+  ],
+  "memory_gb": 63,
+  "cores": 20,
+  "processor": "Intel(R) Core(TM) Ultra 7 265K",
+  "windows": "10.0.26100"
+ },
+ "material": "FLEURS test set, commit 70bb2e8, first clips of each language",
+ "results": [
+  {
+   "what": "speech-nano",
+   "device": "cpu",
+   "date": "2026-12-23",
+   "kind": "speech",
+   "error_rate": {
+    "en": {
+     "value": 4.49,
+     "low": 3.12,
+     "high": 6.07,
+     "count": 50
+    },
+    "ko": {
+     "value": 2.9,
+     "low": 1.61,
+     "high": 4.26,
+     "count": 50
+    },
+    "ja": {
+     "value": 5.31,
+     "low": 3.27,
+     "high": 7.55,
+     "count": 50
+    },
+    "zh": {
+     "value": 9.36,
+     "low": 5.44,
+     "high": 13.97,
+     "count": 50
+    }
+   },
+   "median_ms": 498,
+   "p95_ms": 1013,
+   "count": 200,
+   "memory_mb": {
+    "speech-nano": 752
+   },
+   "times_faster_than_speech": 21.1
+  },
+  {
+   "what": "translate-small",
+   "device": "cpu",
+   "date": "2026-12-23",
+   "kind": "translation",
+   "chrf": {
+    "en-ko": {
+     "value": 36.25,
+     "low": 33.83,
+     "high": 39.33,
+     "count": 100
+    },
+    "ja-ko": {
+     "value": 30.83,
+     "low": 28.38,
+     "high": 33.72,
+     "count": 100
+    },
+    "zh-ko": {
+     "value": 28.21,
+     "low": 26.16,
+     "high": 30.25,
+     "count": 100
+    },
+    "ko-en": {
+     "value": 57.56,
+     "low": 55.2,
+     "high": 60.06,
+     "count": 100
+    }
+   },
+   "median_ms": 1123,
+   "p95_ms": 2143,
+   "count": 400,
+   "memory_mb": {
+    "translate-small": 1963
+   }
+  },
+  {
+   "what": "speech-whisper",
+   "device": "cpu",
+   "date": "2026-12-23",
+   "kind": "speech",
+   "error_rate": {
+    "en": {
+     "value": 6.36,
+     "low": 4.55,
+     "high": 8.34,
+     "count": 50
+    },
+    "ko": {
+     "value": 7.36,
+     "low": 5.05,
+     "high": 10.38,
+     "count": 50
+    },
+    "ja": {
+     "value": 14.01,
+     "low": 11.18,
+     "high": 17.11,
+     "count": 50
+    },
+    "zh": {
+     "value": 21.84,
+     "low": 16.08,
+     "high": 27.76,
+     "count": 50
+    }
+   },
+   "median_ms": 876,
+   "p95_ms": 1041,
+   "count": 200,
+   "memory_mb": {
+    "speech-whisper": 449
+   },
+   "times_faster_than_speech": 12.7
+  },
+  {
+   "what": "speech-nano",
+   "device": "Intel(R) Graphics",
+   "date": "2026-12-23",
+   "kind": "speech",
+   "error_rate": {
+    "en": {
+     "value": 4.49,
+     "low": 3.12,
+     "high": 6.07,
+     "count": 50
+    },
+    "ko": {
+     "value": 2.81,
+     "low": 1.53,
+     "high": 4.19,
+     "count": 50
+    },
+    "ja": {
+     "value": 5.22,
+     "low": 3.22,
+     "high": 7.47,
+     "count": 50
+    },
+    "zh": {
+     "value": 9.36,
+     "low": 5.42,
+     "high": 13.94,
+     "count": 50
+    }
+   },
+   "median_ms": 579,
+   "p95_ms": 1082,
+   "count": 200,
+   "memory_mb": {
+    "speech-nano": 1067
+   },
+   "times_faster_than_speech": 18.4
+  },
+  {
+   "what": "translate-small",
+   "device": "Intel(R) Graphics",
+   "date": "2026-12-23",
+   "kind": "translation",
+   "chrf": {
+    "en-ko": {
+     "value": 36.15,
+     "low": 33.72,
+     "high": 39.34,
+     "count": 100
+    },
+    "ja-ko": {
+     "value": 30.8,
+     "low": 28.42,
+     "high": 33.75,
+     "count": 100
+    },
+    "zh-ko": {
+     "value": 28.09,
+     "low": 26.0,
+     "high": 30.14,
+     "count": 100
+    },
+    "ko-en": {
+     "value": 57.26,
+     "low": 54.86,
+     "high": 59.75,
+     "count": 100
+    }
+   },
+   "median_ms": 1970,
+   "p95_ms": 3525,
+   "count": 400,
+   "memory_mb": {
+    "translate-small": 1884
+   }
+  },
+  {
+   "what": "server-small",
+   "device": "cpu",
+   "date": "2026-12-23",
+   "kind": "speech",
+   "error_rate": {
+    "en": {
+     "value": 6.45,
+     "low": 4.82,
+     "high": 8.18,
+     "count": 50
+    },
+    "ko": {
+     "value": 6.34,
+     "low": 4.9,
+     "high": 8.01,
+     "count": 50
+    },
+    "ja": {
+     "value": 13.57,
+     "low": 10.83,
+     "high": 16.66,
+     "count": 50
+    },
+    "zh": {
+     "value": 19.64,
+     "low": 14.83,
+     "high": 24.46,
+     "count": 50
+    }
+   },
+   "median_ms": 1203,
+   "p95_ms": 1548,
+   "count": 200,
+   "memory_mb": {},
+   "times_faster_than_speech": 9.2
+  },
+  {
+   "what": "live",
+   "device": "cpu",
+   "date": "2026-12-23",
+   "kind": "live",
+   "speech": "speech-nano",
+   "translation": "translate-small",
+   "memory_mb": {
+    "speech-nano": 643,
+    "translate-small": 1956
+   },
+   "text": {
+    "median_ms": 719,
+    "p95_ms": 854,
+    "count": 23
+   },
+   "translated": {
+    "median_ms": 1786,
+    "p95_ms": 3148,
+    "count": 23
+   },
+   "notices": []
+  },
+  {
+   "what": "live",
+   "device": "Intel(R) Graphics",
+   "date": "2026-12-23",
+   "kind": "live",
+   "speech": "speech-nano",
+   "translation": "translate-small",
+   "memory_mb": {
+    "speech-nano": 1025,
+    "translate-small": 1878
+   },
+   "text": {
+    "median_ms": 830,
+    "p95_ms": 941,
+    "count": 23
+   },
+   "translated": {
+    "median_ms": 2837,
+    "p95_ms": 5378,
+    "count": 23
+   },
+   "notices": []
+  },
+  {
+   "what": "server-turbo",
+   "device": "cpu",
+   "date": "2026-12-24",
+   "kind": "speech",
+   "error_rate": {
+    "en": {
+     "value": 4.86,
+     "low": 3.45,
+     "high": 6.34,
+     "count": 50
+    },
+    "ko": {
+     "value": 3.03,
+     "low": 1.86,
+     "high": 4.41,
+     "count": 50
+    },
+    "ja": {
+     "value": 4.82,
+     "low": 3.35,
+     "high": 6.5,
+     "count": 50
+    },
+    "zh": {
+     "value": 9.59,
+     "low": 5.68,
+     "high": 14.1,
+     "count": 50
+    }
+   },
+   "median_ms": 3710,
+   "p95_ms": 4439,
+   "count": 200,
+   "memory_mb": {},
+   "times_faster_than_speech": 2.9
+  },
+  {
+   "what": "server-gemma",
+   "device": "cpu",
+   "date": "2026-12-24",
+   "kind": "translation",
+   "chrf": {
+    "en-ko": {
+     "value": 39.41,
+     "low": 36.4,
+     "high": 42.6,
+     "count": 100
+    },
+    "ja-ko": {
+     "value": 32.08,
+     "low": 29.39,
+     "high": 34.63,
+     "count": 100
+    },
+    "zh-ko": {
+     "value": 29.66,
+     "low": 27.48,
+     "high": 32.04,
+     "count": 100
+    },
+    "ko-en": {
+     "value": 58.87,
+     "low": 56.54,
+     "high": 61.66,
+     "count": 100
+    }
+   },
+   "median_ms": 2500,
+   "p95_ms": 4836,
+   "count": 400,
+   "memory_mb": {}
+  },
+  {
+   "what": "server-hy-mt3",
+   "device": "cpu",
+   "date": "2026-12-24",
+   "kind": "translation",
+   "chrf": {
+    "en-ko": {
+     "value": 36.25,
+     "low": 33.83,
+     "high": 39.33,
+     "count": 100
+    },
+    "ja-ko": {
+     "value": 30.83,
+     "low": 28.38,
+     "high": 33.72,
+     "count": 100
+    },
+    "zh-ko": {
+     "value": 28.21,
+     "low": 26.16,
+     "high": 30.25,
+     "count": 100
+    },
+    "ko-en": {
+     "value": 57.24,
+     "low": 54.93,
+     "high": 59.69,
+     "count": 100
+    }
+   },
+   "median_ms": 1078,
+   "p95_ms": 1970,
+   "count": 400,
+   "memory_mb": {}
+  }
+ ]
+}
