@@ -27,7 +27,7 @@ For models on this PC:
 | More accurate | Cohere Transcribe 2 | Hy-MT3 7B | 7.4 GB | about 8.7 GB |
 
 - The recommended models run on a graphics card with 4 GB of its own memory, or on the processor of a PC with 4 cores and 12 GB of memory.
-  On a slower PC the app warns that captions may lag. Below 5 GB of memory it does not offer models on this PC.
+  On a slower PC the app says that captions may lag, and leaves translation off until you switch it on. Below 5 GB of memory it does not offer models on this PC.
 - "More accurate" is meant for graphics cards with 11 GB or more.
 - PCs with an ARM processor get model programs of their own. Tested on a virtual machine with Windows 11 on ARM, without a graphics card.
 
