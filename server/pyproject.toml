@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deskcaption-server"
+description = "Team server of DeskCaption: live captions and translation of what Windows PCs are playing"
+readme = { text = "See docs/en/server.md in the repository.", content-type = "text/plain" }
+license = "PolyForm-Noncommercial-1.0.0"
+requires-python = ">=3.11,<3.14"
+dynamic = ["version"]
+dependencies = [
+    "cryptography>=50",
+    "ctranslate2>=4.9,<5",
+    "faster-whisper>=1.2.1,<2",
+    "httpx>=0.28,<0.29",
+    "numpy>=2",
+    "onnxruntime>=1.24,<2",
+    "starlette>=1.10,<2",
+    "truststore>=0.10.4",
+    "uvicorn>=0.54,<1",
+    "websockets>=17",
+]
+
+[project.optional-dependencies]
+# speech recognition on an NVIDIA card needs these libraries; about 550 MB
+nvidia = ["nvidia-cublas-cu12==12.8.4.1"]
+dev = [
+    "httpx2>=2.16",
+    "hypothesis>=6.170",
+    "mypy>=2.5",
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "pytest-cov>=7.1",
+    "pytest-timeout>=2.4",
+    "ruff>=0.17.8",
+]
+
+[dependency-groups]
+# what installs the others; pip itself and setuptools are fixed by hash too
+setup = ["pip>=26", "setuptools>=80"]
+
+[project.scripts]
+deskcaption-server = "deskcaption_server.cli:main"
+
+[tool.setuptools]
+packages = ["deskcaption_server", "deskcaption_server.assets"]
+
+[tool.setuptools.package-data]
+"deskcaption_server.assets" = ["*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "deskcaption_server.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+timeout = 20
+
+[tool.coverage.run]
+source = ["deskcaption_server"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 95
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "ASYNC"]
+ignore = [
+    "S603", "S607",            # we start llama-server and nvidia-smi on purpose, never with text from outside
+    "RUF001", "RUF002", "RUF003",  # the text really is Korean, Japanese and so on
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "ASYNC110", "ASYNC230"]
+"deskcaption_server/korean.py" = ["E501"]  # one line for one text
+
+[tool.mypy]
+files = ["deskcaption_server", "tests"]
+python_version = "3.11"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["faster_whisper.*", "onnxruntime.*", "ctranslate2.*"]
+ignore_missing_imports = true
