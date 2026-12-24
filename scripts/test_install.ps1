@@ -66,8 +66,10 @@ foreach ($download in $Exe) {
         Assert ((Get-FileHash $installed).Hash -eq $hash) "${name}: the program is in place"
         $listed = Get-ItemProperty $entry
         Assert ($listed.DisplayVersion -eq (Get-Item $download).VersionInfo.ProductVersion.Split('+')[0]) "${name}: is in Windows' list of apps with its version"
-        $shell = New-Object -ComObject WScript.Shell
-        $targets = @($shortcuts | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { $shell.CreateShortcut($_).TargetPath })
+        $shell = New-Object -ComObject Shell.Application # WScript.Shell cannot read a Korean name on an English Windows
+        $targets = @($shortcuts | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object {
+                $shell.NameSpace((Split-Path $_)).ParseName((Split-Path $_ -Leaf)).GetLink.Path
+            })
         Assert ($targets.Count -eq 2 -and -not ($targets | Where-Object { $_ -ne $installed })) "${name}: has a shortcut on the desktop and in the start menu"
 
         $app = Start-Process $installed -PassThru

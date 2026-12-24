@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using DeskCaption.Config;
@@ -254,22 +255,48 @@ namespace DeskCaption
             }
         }
 
-        static void Shortcut(string path)
+        internal static void Shortcut(string path)
         {
             try
             {
-                dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
-                dynamic l = shell.CreateShortcut(path);
-                l.TargetPath = AppPaths.InstalledExe;
-                l.WorkingDirectory = AppPaths.Home;
-                l.Description = T.ShortcutDescription;
-                l.IconLocation = AppPaths.InstalledExe + ",0";
-                l.Save();
+                var l = (IShellLink)new ShellLink();
+                l.SetPath(AppPaths.InstalledExe);
+                l.SetWorkingDirectory(AppPaths.Home);
+                l.SetDescription(T.ShortcutDescription);
+                l.SetIconLocation(AppPaths.InstalledExe, 0);
+                ((IPersistFile)l).Save(path, true);
             }
             catch (Exception e)
             {
                 Log.Write("no shortcut: " + e.Message);
-            } // scripting switched off by policy; the app works without one
+            } // the app works without one
+        }
+
+        // The easier WScript.Shell cannot save a name with letters that are missing in the character set of this Windows.
+        [ComImport, Guid("00021401-0000-0000-C000-000000000046")]
+        class ShellLink { }
+
+        [ComImport, Guid("000214F9-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        interface IShellLink
+        {
+            void GetPath(IntPtr file, int length, IntPtr data, int flags);
+            void GetIDList(out IntPtr list);
+            void SetIDList(IntPtr list);
+            void GetDescription(IntPtr text, int length);
+            void SetDescription([MarshalAs(UnmanagedType.LPWStr)] string text);
+            void GetWorkingDirectory(IntPtr folder, int length);
+            void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string folder);
+            void GetArguments(IntPtr text, int length);
+            void SetArguments([MarshalAs(UnmanagedType.LPWStr)] string text);
+            void GetHotkey(out short key);
+            void SetHotkey(short key);
+            void GetShowCmd(out int how);
+            void SetShowCmd(int how);
+            void GetIconLocation(IntPtr file, int length, out int index);
+            void SetIconLocation([MarshalAs(UnmanagedType.LPWStr)] string file, int index);
+            void SetRelativePath([MarshalAs(UnmanagedType.LPWStr)] string file, int reserved);
+            void Resolve(IntPtr window, int flags);
+            void SetPath([MarshalAs(UnmanagedType.LPWStr)] string file);
         }
 
         public static void StartWithWindows(bool on)

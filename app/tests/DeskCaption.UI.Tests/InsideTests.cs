@@ -124,6 +124,10 @@ namespace DeskCaption.Tests
                 {
                     return new List<string>();
                 }
+                catch (UnauthorizedAccessException)
+                {
+                    return new List<string>(); // what Windows says about a folder that is just being deleted
+                }
             }
         }
 
@@ -201,6 +205,23 @@ namespace DeskCaption.Tests
 
             public void Dispose() => speech.Dispose();
         }
+
+        /// The Korean edition on an English Windows: some of these letters are missing in the character set of every Windows.
+        [Fact]
+        public void A_shortcut_can_have_a_name_in_any_language() =>
+            OnWindowThread(() =>
+            {
+                using (var folder = new Folder())
+                {
+                    string name = "모두의 자막 é 字幕 субтитры.lnk";
+                    Directory.CreateDirectory(folder.Path);
+                    Installer.Shortcut(Path.Combine(folder.Path, name));
+                    Directory.GetFiles(folder.Path).Select(Path.GetFileName).ShouldBe(new[] { name });
+                    dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application"));
+                    string target = shell.NameSpace(folder.Path).ParseName(name).GetLink.Path;
+                    target.ShouldBe(Platform.AppPaths.InstalledExe, StringCompareShould.IgnoreCase);
+                }
+            });
 
         [Theory]
         [InlineData("en", true, "DeskCaption", "DeskCaption-Personal-en.exe")]
