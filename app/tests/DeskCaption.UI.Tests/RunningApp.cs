@@ -293,20 +293,27 @@ namespace DeskCaption.Tests
         }
 
         /// Presses a button of the question that contains the text: 1 = OK, 2 = Cancel.
-        public void Answer(string text, int button) =>
-            Press(
-                (IntPtr)WaitFor(() => Control(text, button, "Button"), text == null ? "the folder dialog" : $"a question with '{text}'"),
-                button
-            );
-
-        /// What the dialog gets after a click. The click itself (BM_CLICK) can fail while another window is the active one.
-        static void Press(IntPtr control, int id) =>
+        /// The question gets what a click sends it. The click itself (BM_CLICK) can fail while another window is the active one.
+        public void Answer(string text, int button)
+        {
+            var control = (IntPtr)WaitFor(() => Control(text, button, "Button"), $"a question with '{text}'");
             PostMessage(
                 GetParent(control),
                 0x111 /* WM_COMMAND */
                 ,
-                (IntPtr)id,
+                (IntPtr)button,
                 control
+            );
+        }
+
+        /// Presses OK in a dialog for files or folders. These need the click itself.
+        void Confirm() =>
+            PostMessage(
+                (IntPtr)WaitFor(() => Control(null, 1, "Button"), "the dialog"),
+                0xF5 /* click */
+                ,
+                IntPtr.Zero,
+                IntPtr.Zero
             );
 
         [DllImport("user32.dll")]
@@ -324,7 +331,7 @@ namespace DeskCaption.Tests
                 IntPtr.Zero,
                 folder
             );
-            Answer(null, 1);
+            Confirm();
         }
 
         /// Types files into Windows' dialog for opening files and chooses them.
@@ -337,7 +344,7 @@ namespace DeskCaption.Tests
                 IntPtr.Zero,
                 string.Join(" ", files.Select(f => $"\"{f}\""))
             );
-            Answer(null, 1);
+            Confirm();
         }
 
         public AutomationElement Get(AutomationElement window, string id, int seconds = 15) =>
