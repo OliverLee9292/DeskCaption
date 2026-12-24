@@ -1,0 +1,279 @@
+{
+  "checked": "2026-12-23",
+  "packages": [
+    {
+      "id": "llama-x64",
+      "name": "llama.cpp b13368",
+      "kind": "engine",
+      "publisher": "ggml-org",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+      "unpacked": 79745821,
+      "extract": [
+        "llama-server.exe",
+        "llama-server-impl.dll",
+        "llama-common.dll",
+        "llama.dll",
+        "mtmd.dll",
+        "ggml.dll",
+        "ggml-base.dll",
+        "ggml-cpu*",
+        "ggml-vulkan.dll",
+        "libomp.dll",
+        "LICENSE*"
+      ],
+      "files": [
+        {
+          "name": "llama-b13368-bin-win-vulkan-x64.zip",
+          "size": 30696248,
+          "sha256": "77549767d85ad0fa04d8c5823394baad7b24ee032e2f444b065c65d51e125a07",
+          "urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-vulkan-x64.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llama-arm64",
+      "name": "llama.cpp b13368",
+      "kind": "engine",
+      "publisher": "ggml-org",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+      "unpacked": 45000000,
+      "extract": [
+        "llama-server.exe",
+        "llama-server-impl.dll",
+        "llama-common.dll",
+        "llama.dll",
+        "mtmd.dll",
+        "ggml.dll",
+        "ggml-base.dll",
+        "ggml-cpu*",
+        "ggml-vulkan.dll",
+        "LICENSE*",
+        "libomp*"
+      ],
+      "files": [
+        {
+          "name": "llama-b13368-bin-win-vulkan-arm64.zip",
+          "size": 18888251,
+          "sha256": "2ec662c8493b390b331fd7ac5162a7841f8c41555422f30767326817c0947400",
+          "urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-vulkan-arm64.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whisper-x64",
+      "name": "whisper.cpp 1.9.6",
+      "kind": "engine",
+      "publisher": "ggml-org",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE",
+      "unpacked": 23943680,
+      "extract": [
+        "whisper-server.exe",
+        "whisper.dll",
+        "ggml.dll",
+        "ggml-base.dll",
+        "ggml-cpu*",
+        "LICENSE*"
+      ],
+      "files": [
+        {
+          "name": "whisper-bin-x64.zip",
+          "size": 9168428,
+          "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b",
+          "urls": [
+            "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whisper-arm64",
+      "name": "whisper.cpp 1.9.6",
+      "kind": "engine",
+      "publisher": "ggml-org",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE",
+      "unpacked": 9163216,
+      "extract": [
+        "whisper-server.exe",
+        "whisper.dll",
+        "ggml.dll",
+        "ggml-base.dll",
+        "ggml-cpu*",
+        "LICENSE*"
+      ],
+      "files": [
+        {
+          "name": "whisper-bin-win-cpu-arm64.zip",
+          "size": 4379517,
+          "sha256": "4e522946827dcbc517d3cd7ee8d6cfe760e8143076924ac8513622694aa3ccfd",
+          "urls": [
+            "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-win-cpu-arm64.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speech-nano",
+      "name": "Cohere Transcribe 2 Nano",
+      "kind": "speech",
+      "engine": "llama",
+      "publisher": "Cohere Labs",
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+      "languages": [
+        "ar",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "vi",
+        "zh"
+      ],
+      "memory": 1000000000,
+      "files": [
+        {
+          "name": "cohere-transcribe-2.0-nano-Q8_0.gguf",
+          "size": 89564544,
+          "sha256": "f74c2d3aad7fd4d21a35d4f073c52f773174f23f08e45714310defbc5ca711b7",
+          "urls": [
+            "https://huggingface.co/ggml-org/cohere-transcribe-2.0-nano-GGUF/resolve/b136349f147af4160b079e667e00601eda37a4a8/cohere-transcribe-2.0-nano-Q8_0.gguf",
+            "https://modelscope.cn/models/ggml-org/cohere-transcribe-2.0-nano-GGUF/resolve/master/cohere-transcribe-2.0-nano-Q8_0.gguf"
+          ]
+        },
+        {
+          "name": "mmproj-cohere-transcribe-2.0-nano-Q8_0.gguf",
+          "size": 383457888,
+          "sha256": "8d63b09ac86cea21f190e35a3e7dabd0a1357499590fa9c7984c6e72c51ef90c",
+          "urls": [
+            "https://huggingface.co/ggml-org/cohere-transcribe-2.0-nano-GGUF/resolve/b136349f147af4160b079e667e00601eda37a4a8/mmproj-cohere-transcribe-2.0-nano-Q8_0.gguf",
+            "https://modelscope.cn/models/ggml-org/cohere-transcribe-2.0-nano-GGUF/resolve/master/mmproj-cohere-transcribe-2.0-nano-Q8_0.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speech-large",
+      "name": "Cohere Transcribe 2",
+      "kind": "speech",
+      "engine": "llama",
+      "publisher": "Cohere Labs",
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "languages": [
+        "ar",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "vi",
+        "zh"
+      ],
+      "memory": 2900000000,
+      "files": [
+        {
+          "name": "cohere-transcribe-2.0-Q8_0.gguf",
+          "size": 160930880,
+          "sha256": "5f116bff673ecc27741874ee67d1a21e81afac19ea6bdf0444a49d91dbf1077b",
+          "urls": [
+            "https://huggingface.co/ggml-org/cohere-transcribe-2.0-GGUF/resolve/b26fe47af11efd31155c56ae45299a56840fcfb8/cohere-transcribe-2.0-Q8_0.gguf",
+            "https://modelscope.cn/models/ggml-org/cohere-transcribe-2.0-GGUF/resolve/master/cohere-transcribe-2.0-Q8_0.gguf"
+          ]
+        },
+        {
+          "name": "mmproj-cohere-transcribe-2.0-Q8_0.gguf",
+          "size": 2105130240,
+          "sha256": "0e454afa0be67a1bd0b9bd9ee04ddd3edaec613a0ba709d0ef9b067000b94a7a",
+          "urls": [
+            "https://huggingface.co/ggml-org/cohere-transcribe-2.0-GGUF/resolve/b26fe47af11efd31155c56ae45299a56840fcfb8/mmproj-cohere-transcribe-2.0-Q8_0.gguf",
+            "https://modelscope.cn/models/ggml-org/cohere-transcribe-2.0-GGUF/resolve/master/mmproj-cohere-transcribe-2.0-Q8_0.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speech-whisper",
+      "name": "Whisper small",
+      "kind": "speech",
+      "engine": "whisper",
+      "publisher": "OpenAI",
+      "license": "MIT",
+      "license_url": "https://huggingface.co/ggerganov/whisper.cpp",
+      "memory": 900000000,
+      "files": [
+        {
+          "name": "ggml-small-q8_0.bin",
+          "size": 264464607,
+          "sha256": "49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f",
+          "urls": [
+            "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q8_0.bin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "translate-small",
+      "name": "Hy-MT3 1.8B",
+      "kind": "translation",
+      "engine": "llama",
+      "publisher": "Tencent",
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/tencent/Hy-MT3-1.8B",
+      "memory": 1700000000,
+      "files": [
+        {
+          "name": "Hy-MT3-1.8B-Q4_K_M.gguf",
+          "size": 1348432160,
+          "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942",
+          "urls": [
+            "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/resolve/02969629feae5b30a9c084179517a5de188f8862/Hy-MT3-1.8B-Q4_K_M.gguf",
+            "https://www.modelscope.ai/models/Tencent-Hunyuan/Hy-MT3-1.8B-GGUF/resolve/master/Hy-MT3-1.8B-Q4_K_M.gguf",
+            "https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-1.8B-GGUF/resolve/master/Hy-MT3-1.8B-Q4_K_M.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "translate-large",
+      "name": "Hy-MT3 7B",
+      "kind": "translation",
+      "engine": "llama",
+      "publisher": "Tencent",
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/tencent/Hy-MT3-7B",
+      "memory": 5800000000,
+      "files": [
+        {
+          "name": "Hy-MT3-7B-Q4_K_M.gguf",
+          "size": 5145531232,
+          "sha256": "e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9",
+          "urls": [
+            "https://huggingface.co/tencent/Hy-MT3-7B-GGUF/resolve/4447cb3fa166b0a9b7219fe942a7fa979ac46423/Hy-MT3-7B-Q4_K_M.gguf",
+            "https://www.modelscope.ai/models/Tencent-Hunyuan/Hy-MT3-7B-GGUF/resolve/master/Hy-MT3-7B-Q4_K_M.gguf",
+            "https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-7B-GGUF/resolve/master/Hy-MT3-7B-Q4_K_M.gguf"
+          ]
+        }
+      ]
+    }
+  ]
+}

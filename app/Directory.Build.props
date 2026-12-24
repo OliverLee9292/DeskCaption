@@ -1,0 +1,32 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version Condition="'$(Version)' == ''">2.0.0</Version>
+    <Company>Oliver Lee</Company>
+    <Copyright>Copyright (c) 2026 Oliver Lee. PolyForm Noncommercial License 1.0.0.</Copyright>
+    <Product>DeskCaption</Product>
+    <!-- No machine paths in the shipped files: reproducible output, no PDB reference with the build folder in it. -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Of .NET's code analyzers, every rule about security. The others are left to the compiler and to people. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>None</AnalysisMode>
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+    <!-- CA5399 asks for lists of revoked certificates. Networks that inspect connections often block them, and then nothing could be
+         downloaded. Files are compared with their SHA-256 anyway. -->
+    <NoWarn>$(NoWarn);CA5399</NoWarn>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <NuGetAudit>true</NuGetAudit>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)src\SystemDlls.cs" Link="SystemDlls.cs" />
+  </ItemGroup>
+</Project>
