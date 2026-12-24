@@ -145,6 +145,7 @@ async def test_it_is_replaced_when_it_gives_no_answer(
 ) -> None:
     """With the limits of a real server the sentence itself may be too late, but the next one works."""
     monkeypatch.setattr(llama, "ANSWER_LIMIT", 0.3)
+    monkeypatch.setattr(translation, "WAKE_LIMIT", 0.3)
     server = start("hangs", idle_sec=600)
     await server.ready()
     first = server.proc
@@ -155,8 +156,34 @@ async def test_it_is_replaced_when_it_gives_no_answer(
     assert server.proc is not first
 
 
+async def test_a_model_that_wakes_slowly_is_not_a_program_that_hangs(
+    start: Callable[..., LlamaServer], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """5 GB from a hard disk take longer than any answer. Ending the program made it start from the beginning again."""
+    monkeypatch.setattr(llama, "ANSWER_LIMIT", 0.3)
+    server = start("slow", idle_sec=600)
+    await server.ready()
+    first = server.proc
+    server._last_used -= 601
+    assert int(await Translator(server).translate("a", "", LANGUAGES["ko"])) == first.pid  # type: ignore[union-attr]
+    assert server.proc is first
+
+
+async def test_a_sentence_is_given_up_before_the_model(start: Callable[..., LlamaServer], monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(translation, "READY_LIMIT", 0.3)
+    server = start("slow", idle_sec=600)
+    await server.ready()
+    first = server.proc
+    server._last_used -= 601
+    translator = Translator(server)
+    with pytest.raises(TimeoutError):
+        await translator.translate("a", "", LANGUAGES["ko"])
+    await translator.wake()
+    assert int(await translator.translate("b", "", LANGUAGES["ko"])) == first.pid  # type: ignore[union-attr]
+
+
 def test_the_limits_fit_together() -> None:
-    assert llama.ANSWER_LIMIT < translation.READY_LIMIT  # or a program that hangs when it wakes would never be replaced
+    assert llama.ANSWER_LIMIT < llama.WAKE_LIMIT < llama.LOAD_LIMIT  # or a program that hangs when it wakes would never be replaced
 
 
 async def test_a_refused_request_does_not_restart_it(start: Callable[..., LlamaServer]) -> None:

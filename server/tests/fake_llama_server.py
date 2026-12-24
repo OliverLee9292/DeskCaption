@@ -1,6 +1,7 @@
 """Behaves like llama-server where our code depends on it. The last argument says what goes wrong:
 ok, crash (at the start), other (does not know our key), dies (at the first request), errors (after the first request),
-hangs (gives no answer in the first process, a second one works; the name of a file for this goes before it)."""
+hangs (gives no answer in the first process, a second one works; the name of a file for this goes before it),
+slow (takes a second for the first answer, as a model that is read from a hard disk again)."""
 
 import json
 import os
@@ -36,6 +37,8 @@ class Handler(BaseHTTPRequestHandler):
             os._exit(3)
         if hanging:
             time.sleep(60)
+        if behavior == "slow" and asked == 1:
+            time.sleep(1)
         if behavior == "errors" and asked > 1:
             self.answer(500, {})
         elif body.get("bad"):

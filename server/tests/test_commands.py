@@ -328,7 +328,7 @@ def models(monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
     engine.answers = [Transcript("The internet combines elements of both mass and interpersonal communication", "en")] * 2
     m = SimpleNamespace(engine=engine, llama=llama, translation="인터넷은 결합합니다.")
 
-    async def post(body: Any) -> Any:
+    async def post(body: Any, limit: float = 0) -> Any:
         if isinstance(m.translation, Exception):
             raise m.translation
         return {"choices": [{"message": {"content": m.translation}}]}

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .languages import Language
-from .llama import LlamaServer
+from .llama import LOAD_LIMIT, WAKE_LIMIT, LlamaServer
 
 log = logging.getLogger("deskcaption")
 
@@ -75,22 +75,24 @@ class Translator:
             return
         if self._waking is None or self._waking.done():
             self._waking = asyncio.create_task(self._wake())
+            self._waking.add_done_callback(lambda t: t.cancelled() or t.exception())  # perhaps nobody waits for it any more
         await asyncio.shield(self._waking)
 
     async def _wake(self) -> None:
         self.notice("loading")
         begun = time.monotonic()
         try:
-            async with asyncio.timeout(READY_LIMIT):  # longer than answer_limit, so a program that hangs is noticed and replaced
+            async with asyncio.timeout(LOAD_LIMIT):  # longer than WAKE_LIMIT, so a program that hangs is noticed and replaced
                 await self.server.ready()
                 if not self.server.awake:
-                    await self.server.post({"messages": [{"role": "user", "content": "ok"}], "max_tokens": 1})
+                    await self.server.post({"messages": [{"role": "user", "content": "ok"}], "max_tokens": 1}, WAKE_LIMIT)
             log.info("translation model awake in %.1f s", time.monotonic() - begun)
         finally:
             self.notice("ready")
 
     async def translate(self, text: str, context: str, target: Language) -> str:
-        await self.wake()
+        async with asyncio.timeout(READY_LIMIT):  # the sentence is given up then; the model goes on loading for the next one
+            await self.wake()
         async with self._slots, asyncio.timeout(READY_LIMIT + 2 * self.server.answer_limit):
             answer = await self.server.post(request_body(self.model, text, context, target))
         return clean(answer["choices"][0]["message"].get("content") or "", text)

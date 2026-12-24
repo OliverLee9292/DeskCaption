@@ -82,7 +82,7 @@ class FakeLlama:
     async def ready(self, once: bool = False) -> None:
         pass
 
-    async def post(self, body: dict[str, Any]) -> dict[str, Any]:
+    async def post(self, body: dict[str, Any], limit: float = 0) -> dict[str, Any]:
         if self.problem:
             raise self.problem
         self.awake = True

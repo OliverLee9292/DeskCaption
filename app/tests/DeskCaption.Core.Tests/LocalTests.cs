@@ -53,6 +53,15 @@ namespace DeskCaption.Tests
         static Catalog C => Catalog.BuiltIn;
 
         [Fact]
+        public void A_model_that_loads_again_after_a_pause_gets_more_time_than_an_answer()
+        {
+            var answer = TimeSpan.FromSeconds(60);
+            Assert.Equal(answer, LocalModel.Patience(answer, TimeSpan.FromMinutes(9)));
+            Assert.Equal(TimeSpan.FromMinutes(3), LocalModel.Patience(answer, TimeSpan.FromMinutes(10)));
+            Assert.Equal(TimeSpan.FromMinutes(5), LocalModel.Patience(TimeSpan.FromMinutes(5), TimeSpan.FromHours(1)));
+        }
+
+        [Fact]
         public void The_small_set_suits_ordinary_PCs()
         {
             foreach (

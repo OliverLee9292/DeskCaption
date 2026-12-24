@@ -182,6 +182,18 @@ async def test_a_model_that_never_leaves_the_card_ends_the_server(bench: Bench, 
     await bench.until(lambda: bench.broken == 1)
 
 
+async def test_a_model_that_comes_back_slowly_does_not_end_the_server(bench: Bench, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Windows may have moved it from memory to a hard disk. That takes longer than any sentence."""
+    bench.engine.limit = 0.2
+    monkeypatch.setattr(bench.engine, "resume", lambda: time.sleep(0.35))
+    bench.now += 601
+    await bench.until(lambda: not bench.recognizer.awake)
+    bench.say("after the pause")
+    await bench.until(lambda: len(bench.results) == 1)
+    assert bench.results[0][1]
+    assert bench.broken == 0
+
+
 async def test_a_model_that_cannot_leave_the_card_stays_in_use(bench: Bench, monkeypatch: pytest.MonkeyPatch) -> None:
     def fail() -> None:
         raise RuntimeError("no memory")

@@ -202,7 +202,7 @@ class Recognizer:
 
     async def start(self) -> None:
         begun = self.clock()
-        await self._in_thread(self.engine.load, limited=False)  # a slow disk may take minutes
+        await self._in_thread(self.engine.load, None)  # a slow disk may take minutes
         self.ready = self.awake = True
         log.info("speech model loaded in %.1f s", self.clock() - begun)
         self._started = self._last_used = self.clock()
@@ -349,13 +349,16 @@ class Recognizer:
     async def _wake(self) -> None:
         if not self.awake:
             begun = self.clock()
-            await self._in_thread(self.engine.resume)
+            # when Windows had moved it from memory to a hard disk, 27 s were measured
+            await self._in_thread(self.engine.resume, 3 * self.engine.limit)
             self.awake = True
             log.info("speech model back on the graphics card in %.2f s", self.clock() - begun)
 
-    async def _in_thread(self, work: Callable[[], T], limited: bool = True) -> T:
+    async def _in_thread(self, work: Callable[[], T], limit: float | None = 0) -> T:
+        """Runs it with the engine's time limit, another one, or none (None)."""
+        limit = self.engine.limit if limit == 0 else limit
         call = asyncio.get_running_loop().run_in_executor(self._thread, work)
-        done, _ = await asyncio.wait([call], timeout=self.engine.limit if limited else None)
+        done, _ = await asyncio.wait([call], timeout=limit)
         if not done:
-            raise StuckError(f"no answer in {self.engine.limit:.0f} s")
+            raise StuckError(f"no answer in {limit:.0f} s")
         return call.result()

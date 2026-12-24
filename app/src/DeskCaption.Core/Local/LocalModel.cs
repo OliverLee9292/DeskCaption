@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -36,6 +37,7 @@ namespace DeskCaption.Local
         Tuple<ChildServer, ApiClient> live; // the last one that answered, and the way to ask it
         ChildServer crashed; // the last one that was counted
         int crashes;
+        readonly Stopwatch sinceAnswer = new Stopwatch();
         volatile bool disposed;
 
         /// Asked for the device whenever the server starts: the device test may finish while captions already run.
@@ -117,6 +119,7 @@ namespace DeskCaption.Local
             var s = Model.Engine == "whisper" ? Whisper(path) : Llama(key);
             server = s;
             await s.EnsureAsync(ct).ConfigureAwait(false);
+            sinceAnswer.Restart();
             live = Tuple.Create(
                 s,
                 new ApiClient(
@@ -177,7 +180,7 @@ namespace DeskCaption.Local
                 "--threads",
                 Threads.ToString(),
                 "--sleep-idle-seconds",
-                "600",
+                SleepAfter.ToString(),
                 "--no-ui",
                 "--no-slots",
                 "--cors-origins",
@@ -264,6 +267,13 @@ namespace DeskCaption.Local
             }
         }
 
+        /// llama-server unloads its model after this many seconds without work, and loads it again for the next request.
+        const int SleepAfter = 600;
+
+        /// How long to wait for an answer. Loading 5 GB again took 46 seconds from a hard disk: that is no reason to stop the program.
+        internal static TimeSpan Patience(TimeSpan timeout, TimeSpan sinceAnswer) =>
+            sinceAnswer.TotalSeconds < 0.95 * SleepAfter ? timeout : TimeSpan.FromTicks(Math.Max(timeout.Ticks, TimeSpan.FromMinutes(3).Ticks));
+
         /// One request; the server is started, or restarted after a crash, as needed.
         public async Task<Dictionary<string, object>> SendAsync(string path, Func<HttpContent> body, TimeSpan timeout, CancellationToken ct)
         {
@@ -273,8 +283,10 @@ namespace DeskCaption.Local
                 var (s, api) = live;
                 try
                 {
-                    var d = await api.SendAsync(HttpMethod.Post, path, body(), timeout, ct).ConfigureAwait(false);
+                    var patience = Model.Engine == "whisper" ? timeout : Patience(timeout, sinceAnswer.Elapsed);
+                    var d = await api.SendAsync(HttpMethod.Post, path, body(), patience, ct).ConfigureAwait(false);
                     crashes = 0;
+                    sinceAnswer.Restart();
                     return d;
                 }
                 catch (ServiceException e) when (!disposed && (e.Code == ErrorCodes.LocalServerOff || e.Code == ErrorCodes.ServiceDown))

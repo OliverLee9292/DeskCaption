@@ -209,7 +209,7 @@ def test_a_translator_far_behind_skips_the_oldest(client: Client, engine: FakeEn
     held = asyncio.Event()
     answer = llama.post
 
-    async def slow(body: Any) -> Any:
+    async def slow(body: Any, limit: float = 0) -> Any:
         await held.wait()
         return await answer(body)
 

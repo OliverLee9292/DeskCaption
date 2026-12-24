@@ -23,7 +23,8 @@ TESTED_BUILD = 13368  # the options below are known to work from here on
 SAFE_SLEEP_BUILD = 12340  # older builds can crash or lose a request while going to sleep (CVE-2026-43631, CVE-2026-43632)
 CONTEXT = 2048  # tokens per translation, for the prompt and the answer
 LOAD_LIMIT = 600.0  # seconds; 5 GB from a busy hard disk take minutes
-ANSWER_LIMIT, ANSWER_LIMIT_PROCESSOR = 30.0, 60.0  # seconds; a caption takes about 1 on a card, and the model wakes in a few
+ANSWER_LIMIT, ANSWER_LIMIT_PROCESSOR = 30.0, 60.0  # seconds; a caption takes about 1 on a card
+WAKE_LIMIT = 180.0  # seconds until the model is back after it slept: 3 from memory, up to 46 measured from a hard disk
 PROBE = 0.5  # seconds to wait for an answer while it starts; Windows takes 2 s to say that nobody listens yet
 RETRY_AFTER = (1, 2, 5, 15, 30)  # seconds; a card that is restarted too quickly after a crash can stop Windows
 STABLE = 600  # seconds of work after which earlier crashes no longer count
@@ -91,7 +92,7 @@ class LlamaServer:
     @property
     def awake(self) -> bool:
         """Best estimate of whether the model is loaded; llama-server unloads it after idle_sec without requests."""
-        return self.running and (not self.sleeps or time.monotonic() - self._last_used < self.idle_sec)
+        return self.running and (not self.sleeps or time.monotonic() - self._last_used < 0.95 * self.idle_sec)
 
     @property
     def sleeps(self) -> bool:
@@ -107,13 +108,15 @@ class LlamaServer:
                 self._starting = asyncio.create_task(self._start())
             await asyncio.shield(self._starting)
 
-    async def post(self, body: dict[str, Any]) -> dict[str, Any]:
-        """One chat completion. If the program died or hangs, it is replaced and asked once more."""
+    async def post(self, body: dict[str, Any], limit: float = 0) -> dict[str, Any]:
+        """One chat completion. If the program died or hangs, it is replaced and asked once more. It hangs when there is no answer in
+        limit seconds, or in answer_limit without one."""
+        limit = limit or self.answer_limit
         for last_try in (False, True):
             await self.ready()
             asked, hangs = self.proc, False
             try:
-                answer = await self.client.post("/v1/chat/completions", json=body)
+                answer = await self.client.post("/v1/chat/completions", json=body, timeout=httpx.Timeout(limit, connect=1))
                 if answer.status_code < 500:
                     self._answers_failed = 0
                     self._last_used = time.monotonic()
@@ -124,7 +127,7 @@ class LlamaServer:
                 problem = f"answered {answer.status_code}"
             except httpx.TransportError as e:
                 hangs = isinstance(e, httpx.ReadTimeout)
-                problem = f"gave no answer in {self.answer_limit:.0f} s" if hangs else type(e).__name__
+                problem = f"gave no answer in {limit:.0f} s" if hangs else type(e).__name__
             if asked is self.proc:  # otherwise another request has already replaced it
                 self._answers_failed += 1
                 log.warning("llama-server %s", problem)
