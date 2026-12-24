@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using DeskCaption.Config;
 using DeskCaption.Local;
@@ -32,6 +33,15 @@ namespace DeskCaption
 
         // ---------------- install and update ----------------
 
+        /// Opened inside a ZIP file, without extracting it: Windows and most archive programs then unpack this one file into a
+        /// temporary folder, and the invite that was beside it is missing.
+        internal static bool InsideArchive(string exe) =>
+            Regex.IsMatch(
+                exe,
+                @"\\Temp\\([^\\]*\.zip(\.[^\\]*)?|Temp\d+_[^\\]*|7zO[^\\]*|Rar\$[^\\]*|BNZ\.[^\\]*)\\",
+                RegexOptions.IgnoreCase
+            );
+
         /// The downloaded file was started: install this version unless the installed one is newer, then open the installed app.
         /// A connection in the file that is not the one in use and not new either is proposed by that app, never put in silently.
         public static int InstallOrOpen(bool silent, Settings settings)
@@ -44,6 +54,11 @@ namespace DeskCaption
                 var mine = InviteCode.FromFile(ThisExe);
                 string invite = Path.Combine(Path.GetDirectoryName(ThisExe), "DeskCaption.invite");
                 var brought = InviteCode.FromText(invite);
+                if (!silent && first && mine == null && brought == null && InsideArchive(ThisExe))
+                {
+                    MessageBox.Show(T.ExtractFirst, T.AppName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return 1;
+                }
                 // 1.x had its server built in; this file would leave the user without one
                 bool keep =
                     first

@@ -1272,6 +1272,19 @@ namespace DeskCaption.Tests
         }
     }
 
+    public class OpenedInsideAZipFileTests
+    {
+        [Theory]
+        [InlineData(@"C:\Users\name\AppData\Local\Temp\0f8c_DeskCaption-Server-en.zip.3f1\DeskCaption-Server\DeskCaption.exe", true)] // Windows 11
+        [InlineData(@"C:\Users\name\AppData\Local\Temp\Temp1_Anna.zip\Anna\DeskCaption.exe", true)] // Windows 10
+        [InlineData(@"C:\Users\name\AppData\Local\Temp\7zO4A2B\DeskCaption.exe", true)]
+        [InlineData(@"C:\Users\name\AppData\Local\Temp\Rar$EXa1234.5678\DeskCaption.exe", true)]
+        [InlineData(@"C:\Users\name\Downloads\DeskCaption-Personal-en.exe")]
+        [InlineData(@"D:\Anna.zip\DeskCaption.exe")] // a folder somebody named like that
+        [InlineData(@"C:\Users\name\AppData\Local\Temp\DeskCaption.exe")]
+        public void Is_recognized_by_the_folder(string exe, bool inside = false) => Installer.InsideArchive(exe).ShouldBe(inside);
+    }
+
     public class DiagnosticsTests
     {
         [Fact]

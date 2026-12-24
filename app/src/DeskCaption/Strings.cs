@@ -35,6 +35,12 @@ namespace DeskCaption
 
         public static string InstallFailed(string why) => S("설치하지 못했습니다.\n", "Installation failed.\n") + why;
 
+        public static string ExtractFirst =>
+            S(
+                "ZIP 파일 안에서 바로 열었습니다. ZIP 파일을 오른쪽 클릭해 압축을 모두 푼 뒤, 풀린 폴더에서 다시 여세요.",
+                "You opened this inside a ZIP file. Right-click the ZIP file, choose Extract All, and open the program in the extracted folder."
+            );
+
         public static string SettingsNotRead(string why) =>
             S(
                 "다른 프로그램이 설정 파일을 쓰고 있어 시작하지 않았습니다. 잠시 뒤 다시 열어 주세요.\n",
