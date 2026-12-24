@@ -1,0 +1,15 @@
+@echo off
+rem Invites somebody to use this server: makes a folder with the app and an invite, ready to hand out. Double-click it, or: invite.cmd Anna
+if not exist "%~dp0scripts\invite.ps1" goto packed
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\invite.ps1" %*
+set "code=%errorlevel%"
+if not defined DESKCAPTION_NO_PAUSE pause
+exit /b %code%
+
+:packed
+rem Opened inside the ZIP file: Windows has unpacked this one file only.
+chcp 65001 >nul
+echo Extract the whole ZIP file first: right-click it, choose Extract All, and open invite.cmd in the extracted folder.
+echo ZIP 파일의 압축을 먼저 푸세요. 오른쪽 클릭 후 [압축 풀기]를 고르고, 풀린 폴더에서 invite.cmd 파일을 여세요.
+if not defined DESKCAPTION_NO_PAUSE pause
+exit /b 1

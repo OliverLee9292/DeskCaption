@@ -106,6 +106,9 @@ def _choose(hw: Hardware, options: Options) -> Choice:
     return hardware.choose(hw)
 
 
+DOCTOR = r"server\.venv\Scripts\deskcaption-server.exe doctor"
+
+
 def _describe(hw: Hardware) -> str:
     card = tr("no NVIDIA card")
     if gpu := hw.gpu:
@@ -118,6 +121,8 @@ def _host(config: Config, options: Options, ask: Ask, say: Say) -> str:
     found = "" if host else hardware.lan_address()
     if options.yes:
         host = host or found
+    if not host and not options.yes:
+        say(tr("The address of this PC goes into every invite, so it has to stay the same. Enter takes the answer in brackets."))
     while not host and not options.yes:
         answer = ask(tr("Address the other PCs reach this one at") + (f" [{found}]: " if found else ": ")).strip() or found
         if is_address(answer):
@@ -222,7 +227,7 @@ def _agreed(packages: list[Package], downloader: Downloader, root: Path, ask: As
         missing += files
         say(
             "  "
-            + tr("{}: {:.2f} GB, license {}", tr(package.title), package.size / 1e9, package.license)
+            + tr("{}: {:.2f} GB, license {}", tr(package.title), package.size / 1e9, tr(package.license))
             + ("" if files else " " + tr("(already here)"))
         )
     if not missing:
@@ -249,8 +254,9 @@ def _connection(config: Config, before: Config, renew: bool, say: Say) -> None:
     if changed and config.port != before.port:
         say(
             tr(
-                "Run scripts\\install_service.ps1 again to open the new port in the firewall. To close the old one, as administrator: "
+                "Run {} again to open the new port in the firewall. To close the old one, as administrator: "
                 'Remove-NetFirewallRule -DisplayName "DeskCaption {}"',
+                _service_file(config),
                 before.port,
             )
         )
@@ -261,10 +267,10 @@ def _test(config: Config, hw: Hardware, say: Say) -> None:
     if config.speech_device == "cuda" and hw.gpu and hw.gpu.free_mb < needed:
         say(
             tr(
-                "The models were not tested: they need about {} MB graphics memory and {} MB are free. Free some, then run: "
-                "deskcaption-server doctor",
+                "The models were not tested: they need about {} MB graphics memory and {} MB are free. Free some, then run: {}",
                 needed,
                 hw.gpu.free_mb,
+                DOCTOR,
             )
         )
         return
@@ -289,8 +295,18 @@ def _publish(config: Config, say: Say) -> None:
         say(tr("The app for the team is published: every app offers it as an update."))
 
 
+def _service_file(config: Config) -> str:
+    """In the download there are files to double-click; a copy of the source code has only the scripts."""
+    return "install-service.cmd" if (config.root / "install-service.cmd").is_file() else r"scripts\install_service.ps1"
+
+
 def _next_steps(config: Config, say: Say) -> None:
     say("\n" + tr("The server is set up for https://{}. Settings: {}", config.address, config.path) + "\n\n" + tr("Next:"))
+    if (config.root / "invite.cmd").is_file():
+        say(f"  {'install-service.cmd':22}  {tr('start it with Windows and open the firewall')}")
+        say(f"  {'invite.cmd':22}  {tr('invite somebody: makes a folder with the app to hand out')}")
+        say("\n" + tr("To check everything:") + "  " + DOCTOR)
+        return
     for command, purpose in (
         ("deskcaption-server run", tr("start it in this window")),
         (r"scripts\install_service.ps1", tr("or: start it with Windows and open the firewall (as administrator)")),

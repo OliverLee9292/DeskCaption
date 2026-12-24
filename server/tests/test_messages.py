@@ -28,6 +28,7 @@ VARIABLE = {
     "{}: {} must be a number, not {!r}",
     *(language.name for language in LANGUAGES.values()),
     *(package.title for package in PACKAGES.values()),
+    *(package.license for package in PACKAGES.values() if " " in package.license),
 }
 
 

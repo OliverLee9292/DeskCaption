@@ -54,6 +54,7 @@ KOREAN = {
     "no NVIDIA card": "NVIDIA 그래픽카드 없음",
     "{}, driver {}, {} of {} MB free": "{}, 드라이버 {}, 그래픽 메모리 {} / {} MB 사용 가능",
     "This PC: {}; {:.0f} GB memory; {} processor threads": "이 PC: {}; 메모리 {:.0f}GB; 프로세서 스레드 {}개",
+    "The address of this PC goes into every invite, so it has to stay the same. Enter takes the answer in brackets.": "이 PC의 주소는 모든 초대에 들어가므로 앞으로 바뀌지 않아야 합니다. 대괄호 안의 답이 맞으면 Enter만 누르십시오.",
     "Address the other PCs reach this one at": "다른 PC가 이 PC에 접속할 때 쓸 주소",
     '"{}" is not an address. It looks like 192.168.0.10 or caption.example': "'{}': 주소가 아닙니다. 예: 192.168.0.10 또는 caption.example",
     '"{}" is not an address; give one with --host 192.168.0.10': "'{}': 주소가 아닙니다. --host 192.168.0.10처럼 적으십시오",
@@ -69,16 +70,16 @@ KOREAN = {
     '{{"llama_server": "/opt/llama/llama-server"}}. 그 뒤 setup을 다시 실행하십시오',
     "Needed (files that are here are checked, which can take a minute):": "필요한 파일(이미 있는 파일은 내용을 확인하며 1분쯤 걸릴 수 있습니다):",
     "{}: {:.2f} GB, license {}": "{}: {:.2f}GB, 라이선스 {}",
+    "MIT; NVIDIA's files: CUDA EULA": "MIT, NVIDIA 파일은 CUDA EULA",
     "(already here)": "(이미 있음)",
     "these files are not in {}:": "{} 폴더에 없는 파일:",
     "Download {:.1f} GB to {}? [Y/n] ": "{:.1f}GB를 {} 폴더에 내려받을까요? [Y/n] ",
     "new certificate for {}": "새 인증서를 만들었습니다: {}",
     "Every app needs a new invite code now: the old codes name the old address, port or certificate.": "이제 모든 앱에 새 초대 코드가 필요합니다. 예전 코드에는 이전 주소, 포트, 인증서가 들어 있습니다.",
-    "Run scripts\\install_service.ps1 again to open the new port in the firewall. To close the old one, as administrator: "
-    'Remove-NetFirewallRule -DisplayName "DeskCaption {}"': "방화벽에서 새 포트를 열려면 scripts\\install_service.ps1을 다시 실행하십시오. 이전 포트를 닫는 명령(관리자): "
+    "Run {} again to open the new port in the firewall. To close the old one, as administrator: "
+    'Remove-NetFirewallRule -DisplayName "DeskCaption {}"': "새 포트를 방화벽에서 열려면 다시 실행할 파일: {}. 이전 포트를 닫는 명령(관리자): "
     'Remove-NetFirewallRule -DisplayName "DeskCaption {}"',
-    "The models were not tested: they need about {} MB graphics memory and {} MB are free. Free some, then run: deskcaption-server doctor": "모델을 시험하지 않았습니다. 그래픽 메모리가 약 {} MB 필요한데 {} MB만 남아 있습니다. 메모리를 비운 뒤 실행하십시오: "
-    "deskcaption-server doctor",
+    "The models were not tested: they need about {} MB graphics memory and {} MB are free. Free some, then run: {}": "모델을 시험하지 않았습니다. 그래픽 메모리가 약 {} MB 필요한데 {} MB만 남아 있습니다. 메모리를 비운 뒤 실행하십시오: {}",
     "speech model": "음성 인식 모델",
     "translation model": "번역 모델",
     "testing the speech model": "음성 인식 모델을 시험합니다",
@@ -87,6 +88,9 @@ KOREAN = {
     "What to do: {}": "해결 방법: {}",
     "The server is set up for https://{}. Settings: {}": "서버 설치가 끝났습니다. 주소: https://{}, 설정 파일: {}",
     "Next:": "다음 단계:",
+    "start it with Windows and open the firewall": "Windows와 함께 시작하고 방화벽을 엽니다",
+    "invite somebody: makes a folder with the app to hand out": "초대를 만듭니다. 나눠 줄 앱이 폴더에 담겨 나옵니다",
+    "To check everything:": "전체 점검:",
     "start it in this window": "이 창에서 서버를 시작합니다",
     "or: start it with Windows and open the firewall (as administrator)": "또는 Windows와 함께 시작하고 방화벽을 엽니다(관리자 권한)",
     "another invite code": "초대 코드를 더 만듭니다",

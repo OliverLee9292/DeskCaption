@@ -113,10 +113,26 @@ def test_a_first_setup_with_a_card(desk: Desk) -> None:
     assert "commercial license" in desk.said[0] and "RTX 5080, driver 581.29" in desk.said[1]
 
 
+def test_the_download_names_the_files_to_double_click(desk: Desk) -> None:
+    root = desk.path.parent.parent
+    for name in ("install-service.cmd", "invite.cmd"):
+        (root / name).touch()
+    c = desk.setup(Options(test=False))
+    assert "invite.cmd" in desk.text and "install-service.cmd" in desk.text and ".ps1" not in desk.text
+    assert not Invites(c.data).list()  # everybody gets one of their own
+    desk.setup(Options(port=18444, yes=True, test=False))
+    assert "Run install-service.cmd again" in desk.text
+
+
 def test_answers_are_used(desk: Desk) -> None:
     desk.answers = {"Address": ["caption.example"], "Language": ["JA"]}
     c = desk.setup(Options(test=False))
     assert (c.host_ip, c.target_language_code) == ("caption.example", "ja")
+
+
+def test_the_questions_say_how_to_answer(desk: Desk) -> None:
+    desk.setup(Options(test=False))
+    assert "Enter takes the answer in brackets" in desk.text
 
 
 def test_a_wrong_answer_is_asked_again(desk: Desk) -> None:

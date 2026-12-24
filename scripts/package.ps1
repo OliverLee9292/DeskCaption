@@ -38,6 +38,7 @@ function Get-ServerFiles([string]$Language, [string]$App) {
         'THIRD_PARTY_NOTICES.md'   = 'THIRD_PARTY_NOTICES.md'
         'install.cmd'              = 'packaging\server\install.cmd'
         'install-service.cmd'      = 'packaging\server\install-service.cmd'
+        'invite.cmd'               = 'packaging\server\invite.cmd'
         'server/pyproject.toml'    = 'server\pyproject.toml'
         'server/requirements.txt'  = 'server\requirements.txt'
         'server/requirements-nvidia.txt' = 'server\requirements-nvidia.txt'
@@ -48,7 +49,7 @@ function Get-ServerFiles([string]$Language, [string]$App) {
     foreach ($name in $pages) { $files[$name] = $name }
     foreach ($l in 'en', 'ko') { $files["docs/images/setup.$l.png"] = "docs\images\setup.$l.png" }
     foreach ($l in 'en', 'ko') { foreach ($f in Get-ChildItem (Join-Path $root "docs\$l") -Filter *.md) { $files["docs/$l/$($f.Name)"] = "docs\$l\$($f.Name)" } }
-    foreach ($name in 'install_server.ps1', 'install_service.ps1', 'language.ps1') { $files["scripts/$name"] = "scripts\$name" }
+    foreach ($name in 'install_server.ps1', 'install_service.ps1', 'invite.ps1', 'language.ps1') { $files["scripts/$name"] = "scripts\$name" }
     foreach ($f in Get-ChildItem (Join-Path $root 'server\deskcaption_server') -Filter *.py) { $files["server/deskcaption_server/$($f.Name)"] = $f.FullName }
     foreach ($f in Get-ChildItem (Join-Path $root 'server\deskcaption_server\assets') -File) { $files["server/deskcaption_server/assets/$($f.Name)"] = $f.FullName }
     $files

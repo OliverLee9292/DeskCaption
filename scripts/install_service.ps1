@@ -11,6 +11,7 @@ whole folder. Administrators, Windows and the account that runs the script keep 
 #>
 param([string]$Nssm, [string]$Name = 'DeskCaption', [string[]]$FirewallProfile = @('Any'))
 $ErrorActionPreference = 'Stop'
+trap { Write-Host $_.Exception.Message -ForegroundColor Red; exit 1 }   # the sentence only, without the place in this script
 . (Join-Path $PSScriptRoot 'language.ps1')
 $root = Split-Path $PSScriptRoot -Parent
 $server = Join-Path $root 'server'

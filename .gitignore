@@ -3,6 +3,7 @@
 /server/certs/
 /server/data/
 /server/app_release/
+/clients/
 *.invite
 *.pfx
 *.p12

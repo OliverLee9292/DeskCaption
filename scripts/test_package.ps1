@@ -55,6 +55,7 @@ try {
         $app = Join-Path $release "DeskCaption-Personal-$language.exe"
         $marker = 'Edition' + [char]2 + $language # as the compiler stores it
         Assert $latin.GetString([IO.File]::ReadAllBytes($app)).Contains($marker) "$language app: begins in its language"
+        $global:LASTEXITCODE = 0
         & (Join-Path $PSScriptRoot 'app_selftest.ps1') -Exe $app -Language $language -Out (Join-Path $root 'artifacts\selftest') | Out-Null
         Assert ($LASTEXITCODE -in $null, 0) "$language app: all windows can be drawn"
 
@@ -64,7 +65,7 @@ try {
         Assert (@(Get-ChildItem $place).Count -eq 1) "$language server: one folder in the archive"
         $server = Join-Path $place 'DeskCaption-Server'
         $files = Get-ChildItem $server -Recurse -File | ForEach-Object { $_.FullName.Substring($server.Length + 1) }
-        $strange = $files | Where-Object { $_ -match 'config\.json|\\(certs|data|logs|tests|local|\.venv)\\|\.(key|crt|pem|invite|log)$' }
+        $strange = $files | Where-Object { $_ -match 'config\.json|\\(certs|data|logs|tests|local|\.venv)\\|^clients\\|\.(key|crt|pem|invite|log)$' }
         Assert (-not $strange) "$language server: no settings, keys or logs in it ($(@($files).Count) files) $strange"
         Assert ((Get-FileHash (Join-Path $server 'DeskCaption.exe')).Hash -eq (Get-FileHash $app).Hash) "$language server: holds the app of the same language"
         $broken = foreach ($page in Get-ChildItem $server -Recurse -Filter *.md) {
@@ -75,6 +76,23 @@ try {
             }
         }
         Assert (-not $broken) "$language server: every link in its documents leads somewhere $($broken -join ', ')"
+
+        # opened inside the ZIP file: Windows then unpacks this one file only
+        $alone = Join-Path $folder "$language alone"
+        New-Item -ItemType Directory $alone | Out-Null
+        foreach ($name in 'install.cmd', 'install-service.cmd', 'invite.cmd') {
+            Copy-Item (Join-Path $server $name) $alone
+            $said = (& (Join-Path $alone $name)) -join ' '
+            Assert ($LASTEXITCODE -eq 1 -and $said -match 'ZIP') "$language server: $name alone says that the ZIP file has to be extracted"
+        }
+
+        # an update extracted into the server's folder, one level too deep: the old version must not run as if it were the new one
+        $nested = Join-Path $server 'DeskCaption-Server'
+        New-Item -ItemType Directory $nested | Out-Null
+        Copy-Item (Join-Path $server 'install.cmd') $nested
+        $said = (& (Join-Path $server 'install.cmd') 6>&1) -join ' '
+        Assert ($LASTEXITCODE -eq 1 -and $said -match 'DeskCaption-Server') "$language server: an update in a folder too deep is noticed"
+        Remove-Item $nested -Recurse
 
         # both at the same time: most of it is waiting for pip
         $log = Join-Path $folder "$language.log"
@@ -126,9 +144,12 @@ try {
         } until ($LASTEXITCODE -eq 0 -or (Get-Date) -gt $until -or $service.HasExited)
         Assert ($LASTEXITCODE -eq 0) 'doctor finds no problem while the server runs'
 
-        $client = Join-Path $folder '앱과 초대'
-        & $command make-client $client | Out-Null
-        Assert ((Test-Path (Join-Path $client 'DeskCaption.exe')) -and (Test-Path (Join-Path $client 'DeskCaption.invite'))) 'make-client makes a folder with the app and an invite'
+        $client = Join-Path $i.Server 'clients\김대리 A_B'
+        & (Join-Path $i.Server 'invite.cmd') '김대리 A/B' | Out-Null
+        Assert ($LASTEXITCODE -eq 0) 'invite.cmd invites somebody'
+        Assert ((Test-Path (Join-Path $client 'DeskCaption.exe')) -and (Test-Path (Join-Path $client 'DeskCaption.invite'))) 'and makes a folder with the app and the invite'
+        & (Join-Path $i.Server 'invite.cmd') '김대리 A/B' | Out-Null
+        Assert ($LASTEXITCODE -eq 1) 'invite.cmd does not take a name twice'
         $code = [IO.File]::ReadAllText((Join-Path $client 'DeskCaption.invite')).Trim()
         $sound = Get-ChildItem (Join-Path $i.Server 'server\deskcaption_server\assets') -Filter *.wav | Select-Object -First 1
         & $python (Join-Path $PSScriptRoot 'loadtest.py') 2 20 $sound.FullName --invite $code | Tee-Object (Join-Path $folder 'load.log')
