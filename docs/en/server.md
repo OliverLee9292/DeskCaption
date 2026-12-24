@@ -1,0 +1,174 @@
+# Set up a team server
+
+[한국어](../ko/server.md)
+
+One PC, best with an NVIDIA card, recognizes and translates for everyone in the office. The other PCs run only the small app. This guide takes about an
+hour, most of it downloads.
+
+- [What you need](#what-you-need)
+- [Install](#install)
+- [Start it with Windows](#start-it-with-windows)
+- [Hand out the app](#hand-out-the-app)
+- [Check from another PC](#check-from-another-pc)
+- [Update](#update)
+- [Install without internet](#install-without-internet)
+- [Uninstall](#uninstall)
+- [What was tested](#what-was-tested)
+
+## What you need
+
+| | |
+|---|---|
+| PC | Windows 10 or 11, or Windows Server 2019 or later (64-bit), always on, with a **fixed address** in your network. The address is part of every invite. |
+| Graphics card | NVIDIA with 8 GB or more; 16 GB leaves room for other programs. Driver 580 or newer. Setup also accepts cards from 4 GB on and drivers from 528 on, with slower or simpler parts. |
+| Without such a card | Everything runs on the processor. That is enough for one or two PCs, with captions some seconds late. |
+| Memory, disk | 16 GB, 20 GB free |
+| Python | 3.11, 3.12 or 3.13 (64-bit): `winget install Python.Python.3.13`, or from python.org. Installing it for your account only is fine. |
+| Network | The apps connect to one port, 18443/TCP. Setup needs the internet, the running server does not. |
+
+## Install
+
+1. Download `DeskCaption-Server-en.zip` from the [latest release](../../../../releases/latest) and extract it to a place where it can stay, for
+   example `D:\DeskCaption`. A copy of the source code works the same way.
+2. Double-click `install.cmd`.
+
+It creates `server\.venv`, installs the packages (versions and hashes are fixed in `server\requirements*.txt`) and starts
+`deskcaption-server setup`. Setup looks at your hardware, asks for the address and the language to translate into, shows what it will download
+and does the rest:
+
+```
+This PC: NVIDIA GeForce RTX 4070, driver 581.29, 11200 of 12282 MB free; 32 GB memory; 16 processor threads
+Address the other PCs reach this one at [192.168.0.10]:
+Translate into which language? ko Korean, en English, ja Japanese, ...
+Language [en]:
+Needed (files that are here are checked, which can take a minute):
+  Whisper large-v3-turbo (speech): 1.62 GB, license MIT
+  Gemma 4 E4B (translation): 4.98 GB, license Apache-2.0
+  llama.cpp for CUDA 13.5: 0.66 GB, license MIT; NVIDIA's files: CUDA EULA
+Download 7.3 GB to D:\DeskCaption? [Y/n]
+```
+
+At the end it recognizes and translates one sentence, and prints an invite code.
+
+If it stops for any reason, start it again. It continues downloads where they stopped, and keeps the settings, the invites and the certificate.
+
+The command for everything else is `server\.venv\Scripts\deskcaption-server.exe`. This guide writes `deskcaption-server` for it. In PowerShell you
+can shorten it for the open window: `Set-Alias deskcaption-server .\server\.venv\Scripts\deskcaption-server.exe`
+
+`install.cmd` hands its options on to setup:
+
+| Option of setup | Meaning |
+|---|---|
+| `--host`, `--port` | address and port of this server; also changes them later |
+| `--language ko` | language to translate into |
+| `--processor` | do not use the graphics card (`install.cmd -Processor` also skips NVIDIA's library) |
+| `--speech turbo\|small`, `--translation gemma\|hy-mt3`, `--llama ...` | choose instead of setup; see [configuration.md](configuration.md#models) |
+| `--from FOLDER` | take the files from a folder, see [below](#install-without-internet) |
+| `--yes` | ask nothing and take the suggested answers |
+| `--no-test` | do not start the models at the end |
+| `--new-certificate` | replace the certificate; every app then needs a new invite |
+
+To try the server in the open window: `deskcaption-server run`. Ctrl+C stops it.
+
+## Start it with Windows
+
+Double-click `install-service.cmd` and agree when Windows asks for administrator rights.
+
+It registers the service `DeskCaption`, which starts with the PC and starts again after an error, and opens the port in Windows Firewall. With
+`install-service.cmd -FirewallProfile Domain,Private` the port is open only on those kinds of network. The program that runs the service is
+[NSSM](https://nssm.cc) 2.24; it is downloaded and accepted only with the known SHA-256. On a PC without internet, name your copy:
+`install-service.cmd -Nssm C:\folder\nssm.exe`.
+
+It also takes away the access of other users of this PC to the whole folder. The service runs with full rights, so whoever could change a file
+here would control the PC. Administrators keep their access, and so does the account that agreed to Windows' question.
+
+Wait a minute, then check everything:
+
+```powershell
+deskcaption-server doctor
+```
+
+It prints one line for each part, and what to do when a part is not right.
+
+## Hand out the app
+
+The app is in the download, `DeskCaption.exe`, and setup has already published it on your server, so the apps update from there. Use one of these
+ways to hand it out:
+
+- **A folder.** `deskcaption-server make-client E:\share\Research` makes a folder with the app and an invite. Users start the exe in it and are
+  connected. Everyone with this folder shares one invite.
+- **A code per person.** `deskcaption-server invite --name "Kim"` prints a code. The user starts the app, chooses the team server and pastes the
+  code.
+
+An invite gives access. Send it the way you send a password. [Revoke it](operations.md#invites) when it is no longer needed.
+
+The exe is not signed, so Windows may show *"Windows protected your PC"* the first time: **More info → Run anyway**. If your organization has a
+code-signing certificate, sign the exe and publish that file: `deskcaption-server publish-app signed\DeskCaption.exe`. For folders:
+`make-client FOLDER --exe signed\DeskCaption.exe`.
+
+## Check from another PC
+
+1. `Test-NetConnection 192.168.0.10 -Port 18443` must say `TcpTestSucceeded : True`.
+2. Start the app and play a video with speech. The caption appears within about a second after each sentence.
+3. Switch translation on. New sentences get their translation below them.
+
+If not: [troubleshooting.md](troubleshooting.md).
+
+## Update
+
+1. Stop the service. In PowerShell as administrator: `Stop-Service DeskCaption`
+2. Extract the new download over the folder. Your settings, invites, certificate and models are not in it and stay as they are.
+3. `install.cmd`, then `install-service.cmd`, which also starts the service.
+
+Setup downloads only what changed, and publishes the new app. The apps connect again by themselves, and every app asks its user at its next
+start whether to update.
+
+**After a new graphics driver,** run `install.cmd` again, and restart the service if setup changed something.
+
+**Back to the version before:** extract that version's download over the folder and run the same two files. Apps that were updated already keep
+working, because the [protocol](../protocol.md) stays compatible.
+
+## Install without internet
+
+On a PC with internet and the same Python version, in the extracted folder:
+
+```powershell
+python -m pip --use-feature=truststore download --require-hashes -r server\requirements-setup.txt -r server\requirements.txt -r server\requirements-nvidia.txt -d E:\packages
+```
+
+(`--use-feature=truststore` makes older versions of pip use the certificates of Windows, which company networks need.)
+
+On the server:
+
+```powershell
+.\install.cmd -Packages E:\packages --from E:\models
+```
+
+The first time it installs the packages, then stops and names each missing model file with its address and size. Put these files into `E:\models`
+and run the same command again. File names do not matter; setup knows the files by their SHA-256.
+
+Company mirrors work too: set `HF_ENDPOINT` for a mirror of Hugging Face, `HTTPS_PROXY` for a proxy. If your network signs connections with its
+own certificate, that certificate must be in the Windows certificate store. It usually is.
+
+## Uninstall
+
+As administrator: `Stop-Service DeskCaption`, `sc.exe delete DeskCaption`, `Remove-NetFirewallRule -DisplayName "DeskCaption 18443"`. Then delete the
+folder.
+
+Apps: on each PC, uninstall DeskCaption in Windows under **Installed apps**.
+
+## What was tested
+
+Version 2.0 was tested with real models on Windows 11 with Python 3.11, **on the processor only**. The test suite also runs with Python 3.12 and
+3.13. The same models with the same settings ran for a month on an RTX 5080 before the first public release. New since then, and **not yet tested on a graphics
+card**:
+
+- NVIDIA's cuBLAS package in place of PyTorch
+- llama.cpp b13368 with CUDA and Vulkan, and unloading its model after idle time with this build
+- the time limits for a graphics card that does not answer (60 s for speech, 30 s for translation)
+- the graphics memory needed by `small`, `hy-mt3` and the `int8` settings (estimates)
+
+`install-service.cmd` was checked only in parts: the permissions on a test folder and the download of NSSM, but not the service itself.
+
+The test at the end of setup covers the first two on your PC. If it fails, please [open an issue](../../../../issues) with the message and the last lines of
+`server\logs\llm.log`.

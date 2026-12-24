@@ -1,0 +1,171 @@
+# 팀 서버 설치
+
+[English](../en/server.md)
+
+PC 한 대가 사무실 전체의 받아쓰기와 번역을 맡습니다. NVIDIA 그래픽카드가 있는 PC가 알맞습니다. 다른 PC에서는 작은 앱만 실행합니다. 설치에는 1시간쯤 걸리고
+대부분은 내려받는 시간입니다.
+
+- [준비할 것](#준비할-것)
+- [설치](#설치)
+- [Windows와 함께 시작하기](#windows와-함께-시작하기)
+- [앱 나눠 주기](#앱-나눠-주기)
+- [다른 PC에서 확인하기](#다른-pc에서-확인하기)
+- [업데이트](#업데이트)
+- [인터넷 없이 설치하기](#인터넷-없이-설치하기)
+- [제거](#제거)
+- [시험한 것과 못 한 것](#시험한-것과-못-한-것)
+
+## 준비할 것
+
+| | |
+|---|---|
+| PC | 늘 켜 두는 64비트 PC. Windows 10, 11 또는 Windows Server 2019 이상. 사내망에서 **바뀌지 않는 주소**가 필요합니다. 이 주소가 모든 초대에 들어갑니다. |
+| 그래픽카드 | 메모리 8GB 이상인 NVIDIA 카드. 16GB면 다른 프로그램도 같이 쓸 여유가 있습니다. 드라이버는 580 이상. 4GB 이상인 카드나 528 이상인 드라이버에서도 설치되지만 더 느리거나 작은 구성으로 돌아갑니다. |
+| 카드가 없으면 | 모두 프로세서로 돌립니다. PC 한두 대에 알맞고 자막이 몇 초 늦습니다. |
+| 메모리, 디스크 | 메모리 16GB, 빈 공간 20GB |
+| Python | 3.11, 3.12, 3.13 중 하나(64비트). `winget install Python.Python.3.13` 또는 python.org에서 받습니다. 내 계정에만 설치해도 됩니다. |
+| 네트워크 | 앱은 포트 하나(18443/TCP)로 연결합니다. 설치할 때만 인터넷이 필요하고, 돌아가는 서버는 인터넷을 쓰지 않습니다. |
+
+## 설치
+
+1. [최신 릴리스](../../../../releases/latest)에서 `DeskCaption-Server-ko.zip`을 받아 계속 둘 곳에 풉니다. 예: `D:\DeskCaption`. 소스 코드를 그대로
+   받아도 방법은 같습니다.
+2. `install.cmd`를 더블클릭합니다.
+
+`server\.venv`를 만들고, 버전과 해시가 `server\requirements*.txt`에 정해진 패키지를 설치한 뒤 `deskcaption-server setup`을 시작합니다. 그다음에는
+하드웨어를 확인하고, 주소와 번역할 언어를 묻고, 무엇을 내려받을지 보여 준 뒤 나머지를 알아서 합니다.
+
+```
+이 PC: NVIDIA GeForce RTX 4070, 드라이버 581.29, 그래픽 메모리 11200 / 12282 MB 사용 가능; 메모리 32GB; 프로세서 스레드 16개
+다른 PC가 이 PC에 접속할 때 쓸 주소 [192.168.0.10]:
+어느 언어로 번역할까요? ko 한국어, en 영어, ja 일본어, ...
+언어 [ko]:
+필요한 파일(이미 있는 파일은 내용을 확인하며 1분쯤 걸릴 수 있습니다):
+  Whisper large-v3-turbo(음성 인식): 1.62GB, 라이선스 MIT
+  Gemma 4 E4B(번역): 4.98GB, 라이선스 Apache-2.0
+  llama.cpp(CUDA 13.5용): 0.66GB, 라이선스 MIT; NVIDIA's files: CUDA EULA
+7.3GB를 D:\DeskCaption 폴더에 내려받을까요? [Y/n]
+```
+
+마지막에 문장 하나를 받아쓰고 번역해 본 뒤 초대 코드를 보여 줍니다.
+
+중간에 멈췄다면 다시 실행하세요. 받던 곳부터 이어받고 설정, 초대, 인증서는 그대로 둡니다.
+
+그 밖의 일은 모두 `server\.venv\Scripts\deskcaption-server.exe`로 합니다. 이 안내에서는 줄여서 `deskcaption-server`라고 씁니다. PowerShell에서 창이
+열려 있는 동안 줄여 쓰려면: `Set-Alias deskcaption-server .\server\.venv\Scripts\deskcaption-server.exe`
+
+`install.cmd` 뒤에 적은 옵션은 setup으로 넘어갑니다.
+
+| setup 옵션 | 뜻 |
+|---|---|
+| `--host`, `--port` | 이 서버의 주소와 포트. 나중에 바꿀 때도 씁니다 |
+| `--language ko` | 번역할 언어 |
+| `--processor` | 그래픽카드를 쓰지 않음(`install.cmd -Processor`는 NVIDIA 라이브러리도 받지 않음) |
+| `--speech turbo\|small`, `--translation gemma\|hy-mt3`, `--llama ...` | 모델과 프로그램을 직접 고름. [서버 설정](configuration.md#모델) 참고 |
+| `--from 폴더` | 폴더에 있는 파일을 씀. [아래](#인터넷-없이-설치하기) 참고 |
+| `--yes` | 묻지 않고 권하는 답을 씀 |
+| `--no-test` | 마지막에 모델을 시험하지 않음 |
+| `--new-certificate` | 인증서를 새로 만듦. 모든 앱에 새 초대가 필요해집니다 |
+
+지금 창에서 서버를 켜 보려면 `deskcaption-server run`을 실행하세요. Ctrl+C로 끝냅니다.
+
+## Windows와 함께 시작하기
+
+`install-service.cmd`를 더블클릭하고 Windows가 관리자 권한을 물으면 허용합니다.
+
+PC와 함께 시작하고 오류가 나면 다시 시작하는 `DeskCaption` 서비스를 등록하고, Windows 방화벽에서 포트를 엽니다.
+`install-service.cmd -FirewallProfile Domain,Private`로 실행하면 그 종류의 네트워크에서만 포트가 열립니다. 서비스를 돌리는 프로그램은
+[NSSM](https://nssm.cc) 2.24이고, SHA-256이 정해진 값과 같을 때만 씁니다. 인터넷이 없는 PC라면 받아 둔 파일을 적어 주세요:
+`install-service.cmd -Nssm C:\folder\nssm.exe`
+
+이 PC의 다른 사용자는 서버 폴더를 열 수 없게 됩니다. 서비스는 모든 권한으로 돌아가므로, 여기 파일을 바꿀 수 있는 사람은 PC를 마음대로 할 수 있기
+때문입니다. 관리자와, Windows의 물음에 허용을 누른 계정의 권한은 그대로입니다.
+
+1분쯤 뒤에 모두 점검합니다.
+
+```powershell
+deskcaption-server doctor
+```
+
+부분마다 한 줄씩 결과를 보여 주고, 잘못된 곳은 어떻게 고치는지 알려 줍니다.
+
+## 앱 나눠 주기
+
+앱 `DeskCaption.exe`는 받은 파일 안에 있습니다. 설치할 때 서버에도 올려 두었기 때문에 앱은 서버에서 업데이트를 받습니다. 나눠 주는 방법은 두
+가지입니다.
+
+- **폴더로.** `deskcaption-server make-client E:\공유\리서치팀`은 앱과 초대가 함께 든 폴더를 만듭니다. 받은 사람이 폴더의 앱을 실행하면 바로
+  연결됩니다. 폴더를 받은 사람은 모두 같은 초대를 씁니다.
+- **한 사람에게 코드 하나씩.** `deskcaption-server invite --name "김민수"`는 코드를 보여 줍니다. 받은 사람은 앱을 켜고 팀 서버를 고른 뒤 코드를 붙여
+  넣습니다.
+
+초대가 있으면 서버를 쓸 수 있습니다. 비밀번호처럼 전달하고, 필요 없어지면 [취소](operations.md#초대)하세요.
+
+앱에 서명이 없어서 처음 실행할 때 *Windows의 PC 보호* 화면이 나올 수 있습니다. **추가 정보 → 실행**을 누르면 됩니다. 회사에 코드 서명 인증서가
+있다면 앱에 서명한 뒤 그 파일을 올리세요: `deskcaption-server publish-app signed\DeskCaption.exe`. 폴더를 만들 때는
+`make-client 폴더 --exe signed\DeskCaption.exe`입니다.
+
+## 다른 PC에서 확인하기
+
+1. `Test-NetConnection 192.168.0.10 -Port 18443`의 결과에 `TcpTestSucceeded : True`가 나와야 합니다.
+2. 앱을 켜고 말소리가 있는 영상을 틀어 보세요. 문장이 끝나고 1초 안팎에 자막이 나옵니다.
+3. 번역을 켭니다. 새 문장부터 아래에 번역이 붙습니다.
+
+안 되면 [문제 해결](troubleshooting.md)을 보세요.
+
+## 업데이트
+
+1. 서비스를 멈춥니다. 관리자 PowerShell에서: `Stop-Service DeskCaption`
+2. 새로 받은 파일을 서버 폴더에 덮어씁니다. 설정, 초대, 인증서, 모델은 받은 파일에 들어 있지 않으므로 그대로 남습니다.
+3. `install.cmd`를 실행하고, 이어서 `install-service.cmd`를 실행합니다. 서비스도 다시 시작됩니다.
+
+바뀐 것만 내려받고 새 앱도 서버에 올립니다. 앱은 스스로 다시 연결하고, 다음에 켤 때 업데이트할지 사용자에게 묻습니다.
+
+**그래픽 드라이버를 새로 설치한 뒤에는** `install.cmd`를 다시 실행하고, 바뀐 것이 있으면 서비스를 다시 시작하세요.
+
+**이전 버전으로 돌아가려면** 이전 버전의 파일을 같은 폴더에 덮어쓰고 같은 두 파일을 실행합니다. 앱과 서버의
+[통신 규격](../protocol.md)은 버전이 달라도 맞으므로 이미 업데이트한 앱도 계속 쓸 수 있습니다.
+
+## 인터넷 없이 설치하기
+
+인터넷이 되고 Python 버전이 같은 PC에서, 압축을 푼 폴더 안에서 실행합니다.
+
+```powershell
+python -m pip --use-feature=truststore download --require-hashes -r server\requirements-setup.txt -r server\requirements.txt -r server\requirements-nvidia.txt -d E:\packages
+```
+
+`--use-feature=truststore`는 오래된 pip이 Windows의 인증서를 쓰게 합니다. 회사망에서는 이 옵션이 필요할 수 있습니다.
+
+서버에서는 이렇게 실행합니다.
+
+```powershell
+.\install.cmd -Packages E:\packages --from E:\models
+```
+
+처음에는 패키지를 설치한 뒤 멈추고, 필요한 모델 파일의 주소와 크기를 보여 줍니다. 그 파일을 `E:\models`에 넣고 같은 명령을 다시 실행하세요.
+SHA-256으로 알아보므로 파일 이름은 달라도 됩니다.
+
+회사 안의 복제 서버도 쓸 수 있습니다. Hugging Face 복제 서버는 `HF_ENDPOINT`, 프록시는 `HTTPS_PROXY`에 적습니다. 회사망이 자체 인증서로 연결을
+검사한다면 그 인증서가 Windows 인증서 저장소에 있어야 하고, 보통은 이미 있습니다.
+
+## 제거
+
+관리자 PowerShell에서 `Stop-Service DeskCaption`, `sc.exe delete DeskCaption`, `Remove-NetFirewallRule -DisplayName "DeskCaption 18443"`을 차례로
+실행하고 폴더를 지웁니다.
+
+앱은 PC마다 Windows의 **설치된 앱**에서 제거합니다.
+
+## 시험한 것과 못 한 것
+
+2.0은 Windows 11, Python 3.11에서 실제 모델로 시험했고 **프로세서에서만** 돌려 보았습니다. 자동 테스트는 Python 3.12와 3.13에서도 돌립니다. 같은
+모델과 설정은 첫 공개 전에 RTX 5080에서 한 달 동안 썼습니다. 그 뒤에 바뀌어 **그래픽카드에서 아직 시험하지 못한 것**은 아래와 같습니다.
+
+- PyTorch 대신 쓰는 NVIDIA cuBLAS 패키지
+- CUDA와 Vulkan용 llama.cpp b13368, 그리고 쉬는 동안 모델을 내리는 기능
+- 그래픽카드가 답하지 않을 때의 제한 시간(받아쓰기 60초, 번역 30초)
+- `small`, `hy-mt3`, `int8` 설정에 필요한 그래픽 메모리(어림한 값)
+
+`install-service.cmd`는 폴더 권한을 바꾸는 부분과 NSSM을 받는 부분만 따로 시험했고, 서비스 등록 전체는 시험하지 못했습니다.
+
+앞의 두 가지는 설치 마지막의 시험이 내 PC에서 확인해 줍니다. 실패하면 나온 메시지와 `server\logs\llm.log`의 마지막 몇 줄을
+[이슈](../../../../issues)로 알려 주세요.
