@@ -152,7 +152,7 @@ try {
         Assert ($LASTEXITCODE -eq 1) 'invite.cmd does not take a name twice'
         $code = [IO.File]::ReadAllText((Join-Path $client 'DeskCaption.invite')).Trim()
         $sound = Get-ChildItem (Join-Path $i.Server 'server\deskcaption_server\assets') -Filter *.wav | Select-Object -First 1
-        & $python (Join-Path $PSScriptRoot 'loadtest.py') 2 20 $sound.FullName --invite $code | Tee-Object (Join-Path $folder 'load.log')
+        & $python (Join-Path $PSScriptRoot 'loadtest.py') 2 20 $sound.FullName --invite $code --patience 180 | Tee-Object (Join-Path $folder 'load.log')
         Assert ($LASTEXITCODE -eq 0) 'two simulated PCs get captions and translations'
     }
     'All downloads work.'

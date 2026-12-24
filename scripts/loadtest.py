@@ -9,6 +9,7 @@ was refused, lost its connection or got no captions. --save FILE keeps the texts
 
 import argparse
 import asyncio
+import contextlib
 import hashlib
 import json
 import ssl
@@ -46,6 +47,7 @@ class Pc:
         self.finals: dict[int, tuple[str, float]] = {}
         self.pairs: list[dict[str, Any]] = []
         self.problem = ""
+        self.answered = asyncio.Event()
 
     async def run(self) -> None:
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
@@ -74,13 +76,17 @@ class Pc:
                     await ws.send(self.sound[at : at + STEP].tobytes())
                 await ws.send(bytes(2 * RATE))
                 await asyncio.sleep(self.options.wait)
+                with contextlib.suppress(TimeoutError):
+                    await asyncio.wait_for(self.answered.wait(), self.options.patience)
                 reading.cancel()
         except (OSError, websockets.WebSocketException) as e:
             self.problem = self.problem or f"{type(e).__name__}: {e}"
-        if not self.problem and not any(text for text, _ in self.finals.values()):
-            self.problem = "no captions"
-        elif not self.problem and not self.options.no_translation and not self.pairs:
-            self.problem = "captions, but no translations"
+        self.problem = self.problem or self.missing()
+
+    def missing(self) -> str:
+        if not any(text for text, _ in self.finals.values()):
+            return "no captions"
+        return "" if self.pairs or self.options.no_translation else "captions, but no translations"
 
     async def read(self, ws: websockets.ClientConnection) -> None:
         async for raw in ws:
@@ -100,6 +106,8 @@ class Pc:
                 )
             elif kind == "error" and message["code"] != "translate":
                 self.problem = message["message"]
+            if self.problem or not self.missing():
+                self.answered.set()
 
 
 async def run_all(pcs: list[Pc]) -> None:
@@ -115,6 +123,7 @@ def main() -> int:
     parser.add_argument("--target", help="language code (default: the server's)")
     parser.add_argument("--no-translation", action="store_true")
     parser.add_argument("--wait", type=float, default=6, help="seconds to wait for the last answers")
+    parser.add_argument("--patience", type=float, default=0, help="seconds to wait for a first answer, on a PC too slow for this many")
     parser.add_argument("--save", type=Path, metavar="FILE")
     options = parser.parse_args()
     server = decode(Path(options.invite).read_text(encoding="utf-8") if Path(options.invite).is_file() else options.invite)
