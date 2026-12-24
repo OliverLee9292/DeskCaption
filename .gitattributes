@@ -1,0 +1,10 @@
+# The same bytes on every PC: LICENSE and the notices are embedded in the exe, and release builds should be repeatable.
+* text=auto eol=lf
+*.cmd text eol=crlf
+
+*.ico binary
+*.png binary
+*.gif binary
+*.wav binary
+*.onnx binary
+*.safetensors binary

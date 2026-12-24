@@ -1,0 +1,70 @@
+# secrets and data of one installation
+/server/config.json
+/server/certs/
+/server/data/
+/server/app_release/
+*.invite
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+.env
+.env.*
+*.token
+
+# downloads (leading slash: app/src/DeskCaption.Core/Models is source code)
+/models/
+/engines/
+/runtime/
+/server/models/
+/server/runtime/
+*.gguf
+*.ggml
+*.part
+
+# tools and build output
+/tools/
+/artifacts/
+/dist/
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.zip
+TestResults/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# editors and Windows
+.vs/
+.vscode/
+.idea/
+*.user
+Thumbs.db
+desktop.ini
+
+# logs and test output (may contain what people said)
+/server/logs/
+*.log
+*.log.*
+*.jsonl
+*.tmp
+
+# notes and work files that stay on this PC
+/local/
+/bench/data/

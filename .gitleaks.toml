@@ -1,0 +1,14 @@
+# Settings for the search for secrets in .github/workflows/ci.yml
+[extend]
+useDefault = true
+
+[[rules]]
+id = "deskcaption-invite"
+description = "An invite code holds the address and an access token of a team server."
+regex = '''DESKCAPTION1-[A-Za-z0-9_-]{40,}-[0-9a-f]{8}'''
+keywords = ["deskcaption1-"]
+
+[[allowlists]]
+description = "Tests use made-up keys. The rules for real key formats stay on there too."
+targetRules = ["generic-api-key"]
+paths = ['''^app/tests/''', '''^server/tests/''']
