@@ -2,7 +2,7 @@
 
 <img src="docs/images/logo.png" width="96" alt="">
 
-# 모두의 자막
+# 뭐든자막
 
 **PC에서 나는 소리를 실시간 자막과 번역으로 보여 주는 Windows 앱입니다.**<br>
 화상회의, 웨비나, 동영상에 쓸 수 있습니다. 내 PC에서 실행되고 계정이 필요 없습니다. 영어 이름은 DeskCaption입니다.
@@ -13,7 +13,7 @@
 
 [English](README.md) · **한국어**
 
-<a href="../../releases/latest/download/DeskCaption-Personal-ko.exe"><img src="docs/images/download.ko.svg" height="52" alt="Windows용 모두의 자막 내려받기"></a>
+<a href="../../releases/latest/download/DeskCaption-Personal-ko.exe"><img src="docs/images/download.ko.svg" height="52" alt="Windows용 뭐든자막 내려받기"></a>
 
 <sub>2.4MB · Windows 10, 11 · 대부분의 PC에서 관리자 권한 없이 설치 · 비상업 용도 무료<br>
 <a href="#개인용">세 단계로 시작하기</a> · <a href="#서버용">팀에서 쓰는 서버</a></sub>
@@ -106,7 +106,7 @@ Intel Core Ultra 7 265K에서 **그래픽카드를 쓰지 않고** 측정했습�
 
 ## 다른 프로그램과 비교
 
-| | 모두의 자막 | [Windows 라이브 캡션](https://support.microsoft.com/en-us/windows/use-live-captions-to-better-understand-audio-b52da59c-14b8-4031-aeeb-f6a47e6055df) | [LiveCaptions Translator](https://github.com/SakiRinn/LiveCaptions-Translator) |
+| | 뭐든자막 | [Windows 라이브 캡션](https://support.microsoft.com/en-us/windows/use-live-captions-to-better-understand-audio-b52da59c-14b8-4031-aeeb-f6a47e6055df) | [LiveCaptions Translator](https://github.com/SakiRinn/LiveCaptions-Translator) |
 |---|---|---|---|
 | 지원하는 Windows | 10, 11 | 11 22H2 이상 | 11 22H2 이상 |
 | 받아쓰기 | 공개 모델. PC, API, 팀 서버 중에서 고름 | Microsoft 모델, PC에서 | Windows 라이브 캡션의 결과를 씀 |

@@ -199,7 +199,7 @@ namespace DeskCaption.Tests
                 app.Press(setup, "next");
                 Entered("after Back");
                 app.Choose(setup, "appLanguage", "한국어");
-                setup = app.Window("모두의 자막 설정");
+                setup = app.Window("뭐든자막 설정");
                 Entered("in another language");
 
                 app.Press(setup, "next");
@@ -210,7 +210,7 @@ namespace DeskCaption.Tests
                 answer.Set(); // the answer comes now
                 Thread.Sleep(2000);
                 app.Get(setup, "whereLocal");
-                app.Has("모두의 자막").ShouldBeFalse(); // no captions: the user went back
+                app.Has("뭐든자막").ShouldBeFalse(); // no captions: the user went back
                 app.Log.ShouldNotContain("exception");
             }
         }
@@ -361,7 +361,7 @@ namespace DeskCaption.Tests
                         "the saved choice"
                     );
                     app.Choose(w, "uiLanguage", "한국어");
-                    app.WaitUntil(() => app.Has("설정") && app.Has("모두의 자막"), "the Korean windows");
+                    app.WaitUntil(() => app.Has("설정") && app.Has("뭐든자막"), "the Korean windows");
                 }
             }
         }

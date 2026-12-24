@@ -29,7 +29,7 @@ namespace DeskCaption
 
         static string S(string ko, string english) => en ? english : ko;
 
-        public static string AppName => S("모두의 자막", "DeskCaption");
+        public static string AppName => S("뭐든자막", "DeskCaption");
         public static string ShortcutDescription =>
             S("PC에서 나오는 소리를 실시간 자막으로 보여 줍니다", "Live captions for the sound this PC plays");
 
@@ -80,7 +80,7 @@ namespace DeskCaption
             );
 
         // ---------------- setup 1: where ----------------
-        public static string SetupTitle => S("모두의 자막 설정", "DeskCaption setup");
+        public static string SetupTitle => S("뭐든자막 설정", "DeskCaption setup");
         public static string WhereTitle => S("어디에서 자막을 만들까요?", "Where should captions be made?");
         public static string WhereSub => S("나중에 설정에서 바꿀 수 있습니다", "You can change this later in Settings");
         public static string WhereLocal => S("이 PC에서", "On this PC");
@@ -465,7 +465,7 @@ namespace DeskCaption
                 case "folder_not_writable":
                     return S("이 폴더에는 저장할 수 없습니다", "This folder cannot be written to");
                 case "download_busy":
-                    return S("먼저 연 모두의 자막이 같은 파일을 받고 있습니다", "Another DeskCaption is downloading the same file");
+                    return S("먼저 연 뭐든자막이 같은 파일을 받고 있습니다", "Another DeskCaption is downloading the same file");
                 case "too_slow":
                     return S("이 PC에서는 모델이 너무 느립니다", "The model is too slow on this PC");
                 case "wrong_result":
@@ -693,12 +693,12 @@ namespace DeskCaption
             S("자막과 번역은 AI가 만들며 틀릴 수 있습니다", "Captions and translations are made by AI and can be wrong");
         public static string UninstallConfirm =>
             S(
-                "모두의 자막을 제거할까요?\n설정과 내려받은 모델도 함께 지웁니다. 저장한 자막은 그대로 있습니다.",
+                "뭐든자막을 제거할까요?\n설정과 내려받은 모델도 함께 지웁니다. 저장한 자막은 그대로 있습니다.",
                 "Remove DeskCaption?\nIts settings and downloaded models are deleted too. Saved captions stay."
             );
         public static string UninstallBusy =>
             S(
-                "모두의 자막이 답을 기다리고 있어 닫히지 않습니다. 그 창에서 먼저 답한 뒤 다시 제거해 주세요.",
+                "뭐든자막이 답을 기다리고 있어 닫히지 않습니다. 그 창에서 먼저 답한 뒤 다시 제거해 주세요.",
                 "DeskCaption is waiting for an answer and does not close. Answer it first, then uninstall again."
             );
 

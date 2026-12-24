@@ -24,7 +24,7 @@ $installed = Join-Path $place 'DeskCaption.exe'
 $entry = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\DeskCaption'
 $atStart = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 $shortcuts = foreach ($folder in 'Desktop', 'Programs') {
-    foreach ($name in 'DeskCaption', '모두의 자막') { Join-Path ([Environment]::GetFolderPath($folder)) "$name.lnk" }
+    foreach ($name in 'DeskCaption', '뭐든자막') { Join-Path ([Environment]::GetFolderPath($folder)) "$name.lnk" }
 }
 
 function Assert([bool]$Condition, [string]$What) {

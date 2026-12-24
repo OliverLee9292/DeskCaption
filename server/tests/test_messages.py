@@ -92,7 +92,7 @@ def test_help_and_errors_in_korean(capsys: pytest.CaptureFixture[str], tmp_path:
     messages.use("ko")
     with pytest.raises(SystemExit):
         cli.main(["--help"])
-    assert "모두의 자막(DeskCaption) 팀 서버" in capsys.readouterr().out
+    assert "뭐든자막(DeskCaption) 팀 서버" in capsys.readouterr().out
     assert cli.main(["--config", str(tmp_path / "none.json"), "invites"]) == 1
     assert "오류: " in (error := capsys.readouterr().err) and "파일이 없습니다" in error
 

@@ -213,7 +213,7 @@ namespace DeskCaption.Tests
             {
                 using (var folder = new Folder())
                 {
-                    string name = "모두의 자막 é 字幕 субтитры.lnk";
+                    string name = "뭐든자막 é 字幕 субтитры.lnk";
                     Directory.CreateDirectory(folder.Path);
                     Installer.Shortcut(Path.Combine(folder.Path, name));
                     Directory.GetFiles(folder.Path).Select(Path.GetFileName).ShouldBe(new[] { name });
@@ -225,7 +225,7 @@ namespace DeskCaption.Tests
 
         [Theory]
         [InlineData("en", true, "DeskCaption", "DeskCaption-Personal-en.exe")]
-        [InlineData("ko", false, "모두의 자막", "DeskCaption-Personal-ko.exe")]
+        [InlineData("ko", false, "뭐든자막", "DeskCaption-Personal-ko.exe")]
         public void Each_download_speaks_its_language_and_is_updated_by_the_same_download(
             string edition,
             bool english,
