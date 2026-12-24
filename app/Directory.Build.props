@@ -28,5 +28,11 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)src\SystemDlls.cs" Link="SystemDlls.cs" />
+    <!-- The SDK adds this by itself, but only on a PC without the developer pack of .NET Framework. The same files everywhere. -->
+    <PackageReference
+      Include="Microsoft.NETFramework.ReferenceAssemblies"
+      Version="1.0.3"
+      PrivateAssets="All"
+    />
   </ItemGroup>
 </Project>
