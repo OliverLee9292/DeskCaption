@@ -46,7 +46,10 @@ jobs:
           if ((Get-Content CHANGELOG.md -Raw) -notmatch $section) { throw "CHANGELOG.md has no section for $version" }
           New-Item -ItemType Directory -Force artifacts | Out-Null
           $home_page = "https://github.com/$env:GITHUB_REPOSITORY"
-          $files, $guide = "$home_page/releases/download/$env:GITHUB_REF_NAME", "$home_page/blob/$env:GITHUB_REF_NAME/docs"
+          $files, $source = "$home_page/releases/download/$env:GITHUB_REF_NAME", "$home_page/blob/$env:GITHUB_REF_NAME"
+          $guide = "$source/docs"
+          # The page of a release shows every line break and has no folder for relative links
+          $changes = $Matches[1].Trim() -replace '(?<=\S)[ \t]*\r?\n[ \t]*(?=[^\s#*-])', ' ' -replace '\]\((?!https?:|#)', "]($source/"
           @(
             '| | English | 한국어 |'
             '|---|---|---|'
@@ -56,7 +59,7 @@ jobs:
             "Not signed yet, so the browser and Windows ask before they open it: [what to click]($guide/en/personal.md#if-the-browser-or-windows-stops-the-file)."
             "아직 서명이 없어 브라우저와 Windows가 먼저 막습니다: [누를 단추]($guide/ko/personal.md#브라우저나-windows가-파일을-막을-때)."
             ''
-            $Matches[1].Trim()
+            $changes
             ''
             '## Check a download'
             ''
