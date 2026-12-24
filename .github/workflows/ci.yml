@@ -1,0 +1,137 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1" # new Windows images and Python versions break things without a commit
+  workflow_dispatch:
+  workflow_call: # release.yml runs all of this before it builds a release
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  app:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Format of the code
+        run: |
+          dotnet tool restore --configfile app/nuget.config
+          dotnet csharpier check app
+      - name: Build, all tests, coverage
+        run: ./app/build.ps1 -Test
+      - name: Pictures of every window
+        run: ./scripts/app_selftest.ps1
+      - name: The same build with Windows PowerShell 5.1
+        shell: powershell
+        run: .\app\build.ps1
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app
+          path: artifacts/
+          retention-days: 7
+
+  server:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: server
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --require-hashes -r requirements-setup.txt -r requirements-dev.txt
+      - run: python -m ruff check . ../scripts ../bench
+      - run: python -m ruff format --check . ../scripts ../bench
+      - run: python -m mypy
+      - run: python -m pytest --cov --cov-report=term # needs no graphics card and no models; fails below the coverage in pyproject.toml
+
+  downloads:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Make the four downloads
+        run: ./scripts/package.ps1
+      - name: Another folder gives the same bytes
+        run: |
+          git worktree add --detach ../again
+          ../again/scripts/package.ps1
+          $a, $b = '.', '../again' | ForEach-Object { Get-Content "$_/artifacts/release/SHA256SUMS.txt" -Raw }
+          if ($a -ne $b) { throw "different:`n$a`n$b" }
+      - name: Unpack and install each of them
+        if: github.event_name == 'pull_request'
+        run: ./scripts/test_package.ps1
+      - name: The same, then set up a server with real models and connect to it
+        if: github.event_name != 'pull_request'
+        run: ./scripts/test_package.ps1 -Download
+      - name: Install the personal app, start it, install over it, remove it
+        run: ./scripts/test_install.ps1
+
+  repository:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS: https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+      ACTIONLINT: https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the search for secrets reads the whole history
+      - name: Links, both languages, versions, names, private data
+        run: python3 scripts/check_repo.py
+      - name: Get the tools and check their hashes
+        run: |
+          get() {
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/$1.tar.gz" "$2"
+            echo "$3  $RUNNER_TEMP/$1.tar.gz" | sha256sum -c -
+            tar -xzf "$RUNNER_TEMP/$1.tar.gz" -C "$RUNNER_TEMP" "$1"
+          }
+          get gitleaks "$GITLEAKS" "$GITLEAKS_SHA256"
+          get actionlint "$ACTIONLINT" "$ACTIONLINT_SHA256"
+      - name: Secrets
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --verbose .'
+      - name: Workflow syntax
+        run: '"$RUNNER_TEMP/actionlint" -color'
+      - name: Workflow security
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.33.1
+          advanced-security: false # otherwise findings are uploaded and the job passes

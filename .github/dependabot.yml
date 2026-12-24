@@ -1,0 +1,40 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directories:
+      - /app/src/*
+      - /app/tests/*
+      - /app/bench/*
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7 # a bad release is usually noticed within days
+    ignore:
+      # NAudio 3 does not support .NET Framework, and NAudio.Wasapi 22.0.0 is a wrong version number
+      - dependency-name: "NAudio*"
+        update-types: [version-update:semver-major]
+    groups:
+      tests:
+        patterns: ["xunit*", "coverlet*", "Shouldly", "FsCheck*", "FlaUI*", "Axe.Windows"]
+
+  - package-ecosystem: pip
+    directories:
+      - /server
+      - /bench
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      server:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

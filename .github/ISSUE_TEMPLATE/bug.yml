@@ -1,0 +1,60 @@
+name: Something does not work
+description: Captions are missing, late or wrong, setup fails, the app or the server stops
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Please leave out captions, names, keys, invite codes, and the addresses of internal servers.
+        For a security problem, use **Report a vulnerability** on the Security tab instead.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+      placeholder: |
+        1. Play a video in the browser
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where are the captions made?
+      options:
+        - On this PC
+        - With my API key
+        - This PC and an API key (one for speech, one for translation)
+        - On a team server
+        - I could not finish setup
+        - The problem is in the server itself
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Diagnostic details
+      description: |
+        In the app: Settings, About, **Copy diagnostic details**, then paste here. They hold versions, hardware, the chosen models and the last lines of the log.
+        Read them before you send them: an error message in the log can contain a folder name with your Windows user name, or the address of a server.
+        For the server: the output of `deskcaption-server doctor` and the last lines of `server.log`. That log holds PC names and IP addresses; replace them.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Pictures help. Check what else is visible in them.
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before you send
+      options:
+        - label: The text and the pictures contain no private information.
+          required: true
