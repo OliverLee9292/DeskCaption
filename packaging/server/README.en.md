@@ -19,7 +19,7 @@ Free for noncommercial use. A company needs a [commercial license](COMMERCIAL.md
 3. Agree when it asks about starting with Windows. The server then starts with the PC, and its port is open in the firewall. To do this later, double-click
    `install-service.cmd`.
 
-The first time you open one of these files, Windows may say that it protected your PC, because the download is not signed yet: **More info → Run anyway**.
+When you open one of these files, Windows shows *Open File - Security Warning*, because the download is not signed yet: click **Run**.
 
 ## Connect the team
 

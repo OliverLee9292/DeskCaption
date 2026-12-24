@@ -30,8 +30,8 @@ hour, most of it downloads.
 
 1. Download [`DeskCaption-Server-en.zip`](../../../../releases/latest/download/DeskCaption-Server-en.zip). Right-click it, choose **Extract All** and a
    place where it can stay, for example `D:\DeskCaption`. The files do not work inside the ZIP file.
-2. Double-click `install.cmd` in the extracted folder. If Windows says that it protected your PC: **More info → Run anyway**, because the download is
-   not signed yet.
+2. Double-click `install.cmd` in the extracted folder. Windows shows *Open File - Security Warning*, because the download is not signed yet: click
+   **Run**.
 
 It installs Python if the PC has none, creates `server\.venv`, installs the packages (versions and hashes are fixed in `server\requirements*.txt`) and starts
 `deskcaption-server setup`. Setup looks at your hardware, asks for the address and the language to translate into, shows what it will download
@@ -183,7 +183,9 @@ card**:
 - the time limits for a graphics card that does not answer (60 s for speech, 30 s for translation)
 - the graphics memory needed by `small`, `hy-mt3` and the `int8` settings (estimates)
 
-`install-service.cmd` was checked only in parts: the permissions on a test folder and the download of NSSM, but not the service itself.
+The Windows service is tested from beginning to end on every change of the main branch, on a new Windows Server 2025: it is registered with
+`install-service.cmd`, gives captions and translations, starts again after a crash, stops, and is removed as described above. Not covered: the question for
+administrator rights, which only a person can answer, and a restart of the PC.
 
 The test at the end of setup covers the first two on your PC. If it fails, please [open an issue](../../../../issues) with the message and the last lines of
 `server\logs\llm.log`.

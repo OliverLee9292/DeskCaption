@@ -43,7 +43,7 @@ Windows 10 or 11, 64-bit. Hashes are in `SHA256SUMS.txt` next to the files.
 
 1. [**Download the app**](../../releases/latest/download/DeskCaption-Personal-en.exe) and open it. It is new and not signed yet, so you have to confirm that, first in the browser
    and then in Windows:
-   - **Edge:** ⋯ beside the file → **Keep** → **Show more** → **Keep anyway**. **Chrome:** **Download suspicious file**.
+   - **Edge:** ⋯ beside the file → **Keep** → the arrow on **Delete** → **Keep anyway**. **Chrome** usually does not ask.
    - **Windows:** **More info** → **Run anyway**. Is there no such choice? [Why, and what to do](docs/en/personal.md#if-the-browser-or-windows-stops-the-file)
 2. Click **Next**, then **Download**. This gets the AI models, the files that turn speech into text and translate it. Setup has already chosen the ones
    that suit your PC.

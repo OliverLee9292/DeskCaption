@@ -12,6 +12,8 @@ Where people have to look, the table says so. What could not be checked yet is a
 | Four downloads that say what they are for: personal or server, English or Korean | `scripts/package.ps1` makes them from one commit |
 | Every download works right after it was unpacked, also in a folder with spaces and Korean letters | `scripts/test_package.ps1`: draws every window of both apps, installs both servers, sets one up with real models, invites somebody and connects two simulated PCs. It also opens the files as from inside a ZIP file and an update extracted one folder too deep |
 | The personal app is one file that installs for one user, and nothing is left when it is removed | `scripts/test_install.ps1`: installs it, starts it, installs over it while it runs, removes it. UI tests go through its setup |
+| The server registers as a Windows service, starts again after a crash and can be removed the way the guide says | `scripts/test_service.ps1`: runs `install-service.cmd`, gets captions from the service, ends its programs by force, stops and removes it, and looks for what is left |
+| The guide names the buttons that Edge, Chrome and Windows really show for a download without a signature | by hand before a release, with a file downloaded from a draft. 2026-12-24: Edge 159, Chrome 159, Windows 11 and Windows Server 2025, in English and Korean |
 | English and Korean are complete, in the app, the commands and the documents | tests: no text of the app or a command lacks one language. `scripts/check_repo.py`: every page has as many headings, table rows and examples in both. People read whether they say the same |
 | No dead link inside the repository, no wrong file name | `scripts/check_repo.py`. It does not open links to other websites |
 
@@ -98,9 +100,8 @@ Said openly, because nobody should find out by surprise:
 
 - The server on an NVIDIA card with the parts that are new in 2.0 ([list](en/server.md#what-was-tested))
 - Accuracy and speed of the server's models on a graphics card: the [benchmarks](benchmarks.md) have them on the processor
-- Windows on ARM
-- `install-service.cmd` from beginning to end on a fresh PC
+- A real PC with an ARM processor and its graphics: tested on a virtual machine without a graphics card
+- The Windows service after a restart of the PC, and the click that gives it administrator rights: the rest is tested on every change of the main branch
 - The windows with a real screen reader and somebody who needs one
-- Releases are not signed with a Windows certificate
-- What Edge, Chrome and Windows show for a file that was really downloaded from a release: the guide has the words from their own language files and help pages
+- Releases are not signed with a Windows certificate. With Microsoft's example policy for Smart App Control, Windows blocked the app
 - Meetings with several voices, music or bad telephone sound: the benchmark has clear, read sentences

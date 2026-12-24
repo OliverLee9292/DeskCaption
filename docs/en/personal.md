@@ -29,7 +29,7 @@ For models on this PC:
 - The recommended models run on a graphics card with 4 GB of its own memory, or on the processor of a PC with 4 cores and 12 GB of memory.
   On a slower PC the app warns that captions may lag. Below 5 GB of memory it does not offer models on this PC.
 - "More accurate" is meant for graphics cards with 11 GB or more.
-- PCs with an ARM processor get model programs of their own. This has not been tested yet.
+- PCs with an ARM processor get model programs of their own. Tested on a virtual machine with Windows 11 on ARM, without a graphics card.
 
 With an API key or a team server, any PC with Windows 10 or 11 is enough.
 
@@ -52,15 +52,15 @@ The English and the Korean download are the same program. They differ in the lan
 
 ## If the browser or Windows stops the file
 
-DeskCaption is new and its releases are not signed yet. Browsers and Windows warn about every program like that, whatever it does. The words differ a
-little between versions.
+DeskCaption is new and its releases are not signed yet. Browsers and Windows warn about every program like that, whatever it does. The words below are
+from Edge 159, Chrome 159 and Windows 11 in December 2026; other versions differ a little.
 
 | You see | Click |
 |---|---|
-| **Edge:** the file *isn't commonly downloaded* | **⋯** beside the file → **Keep** → **Show more** → **Keep anyway** |
-| **Chrome:** *Suspicious download blocked* | the warning → **Download suspicious file** |
+| **Edge:** the file *isn't commonly downloaded* | point at the file, then **⋯** → **Keep** → the arrow on the **Delete** button → **Keep anyway** |
+| **Chrome:** usually nothing. If it says *Suspicious download blocked*: | the warning → **Download suspicious file** |
 | **Windows:** *Windows protected your PC* | **More info** → **Run anyway** |
-| **Windows 11:** *Smart App Control blocked* the app | Nothing helps for now. Smart App Control has no exceptions for single programs, so DeskCaption runs on such a PC only when its releases are signed. Please do not switch it off for this app. [Windows live captions](https://support.microsoft.com/en-us/windows/use-live-captions-to-better-understand-audio-b52da59c-14b8-4031-aeeb-f6a47e6055df) are built in: Windows key + Ctrl + L. |
+| **Windows 11:** *Smart App Control blocked* the app | Nothing helps for now. Smart App Control has no exceptions for single programs, so DeskCaption does not run on such a PC as long as its releases are not signed. Please do not switch it off for this app. [Windows live captions](https://support.microsoft.com/en-us/windows/use-live-captions-to-better-understand-audio-b52da59c-14b8-4031-aeeb-f6a47e6055df) are built in: Windows key + Ctrl + L. |
 | **A company PC:** blocked by your organization or its virus scanner | Ask your administrator to allow the file. |
 
 **To be sure that you have the real file,** compare its SHA-256 with the one in `SHA256SUMS.txt` on the page of the
@@ -164,7 +164,8 @@ The windows are made for screen readers too. If something is hard to use with yo
 - **Protected or exclusive sound.** Some players use the sound device alone or play protected (DRM) content. Windows may then give other programs
   silence.
 - **One mixed sound.** Everything the PC plays is captioned together. There are no speaker names.
-- **Security software.** Smart App Control and some company policies block the app or the model programs it downloads, because they are not signed.
+- **Security software.** Smart App Control and some company policies block the app or the model programs it downloads, because they are not signed. In December 2026 Windows did not know llama.cpp, the program that runs most
+  of the models, either.
   [What to do](#if-the-browser-or-windows-stops-the-file)
 
 Something does not work? [troubleshooting.md](troubleshooting.md)
