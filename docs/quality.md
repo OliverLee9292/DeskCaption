@@ -98,8 +98,7 @@ Where people have to look, the table says so. What could not be checked yet is a
 
 Said openly, because nobody should find out by surprise:
 
-- The server on an NVIDIA card with the parts that are new in 2.0 ([list](en/server.md#what-was-tested))
-- Accuracy and speed of the server's models on a graphics card: the [benchmarks](benchmarks.md) have them on the processor
+- The server on another NVIDIA card than the RTX 5080, and with a card that itself stops answering ([what was tested](en/server.md#what-was-tested))
 - A real PC with an ARM processor and its graphics: tested on a virtual machine without a graphics card
 - The Windows service after a restart of the PC, and the click that gives it administrator rights: the rest is tested on every change of the main branch
 - The windows with a real screen reader and somebody who needs one

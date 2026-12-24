@@ -22,7 +22,7 @@ hour, most of it downloads.
 | PC | Windows 10 or 11, or Windows Server 2019 or later (64-bit), always on, with a **fixed address** in your network. The address is part of every invite. |
 | Graphics card | NVIDIA with 8 GB or more; 16 GB leaves room for other programs. Driver 580 or newer. Setup also accepts cards from 4 GB on and drivers from 528 on, with slower or simpler parts. |
 | Without such a card | Everything runs on the processor. That is enough for one or two PCs, with captions some seconds late. |
-| Memory, disk | 16 GB, 20 GB free |
+| Memory, disk | 16 GB, 20 GB free, best on an SSD |
 | Python | 3.11, 3.12 or 3.13 (64-bit). `install.cmd` offers to install it for your account if it is missing; you can also get it from [python.org](https://www.python.org/downloads/windows/). |
 | Network | The apps connect to one port, 18443/TCP. Setup needs the internet, the running server does not. |
 
@@ -174,18 +174,24 @@ Apps: on each PC, uninstall DeskCaption in Windows under **Installed apps**.
 
 ## What was tested
 
-Version 2.0 was tested with real models on Windows 11 with Python 3.11, **on the processor only**. The test suite also runs with Python 3.12 and
-3.13. The same models with the same settings ran for a month on an RTX 5080 before the first public release. New since then, and **not yet tested on a graphics
-card**:
+Version 2.0 was tested with real models on Windows 11 with Python 3.11, on the processor and on an NVIDIA RTX 5080 with driver 610. The test suite also
+runs with Python 3.12 and 3.13. Measured on the RTX 5080 on 2026-12-24:
 
-- NVIDIA's cuBLAS package in place of PyTorch
-- llama.cpp b13368 with CUDA and Vulkan, and unloading its model after idle time with this build
-- the time limits for a graphics card that does not answer (60 s for speech, 30 s for translation)
-- the graphics memory needed by `small`, `hy-mt3` and the `int8` settings (estimates)
+| Speech and translation | Graphics memory | From a finished sentence to its translation, middle case (95th percentile) |
+|---|---|---|
+| `turbo`, `gemma` (the suggestion from 8 GB on) | 6.3 GB | 0.44 s (1.2 s) with 8 PCs at once |
+| `turbo` with `int8_float16`, `gemma` | 5.3 GB | 0.30 s (1.1 s) with 4 PCs |
+| `turbo`, `gemma` with llama.cpp for Vulkan | 6.0 GB | 0.31 s (0.48 s) with 4 PCs |
+| `small`, `hy-mt3` | 3.3 GB | 0.15 s (0.31 s) with 4 PCs |
+
+- **Idle time.** The models leave the card and come back. The translation model then needs 3 seconds when Windows still has the file in memory, and up to
+  46 seconds from a hard disk. Put the server's folder on an SSD, or set [`idle_unload_sec`](configuration.md) to `0` when the card has no other work.
+- **A translation program that hangs** is noticed after 30 seconds and replaced. In the test no sentence was lost.
+- **Not tested:** other cards than the RTX 5080, drivers older than 580 with their own version of llama.cpp, and a card that itself stops answering.
 
 The Windows service is tested from beginning to end on every change of the main branch, on a new Windows Server 2025: it is registered with
 `install-service.cmd`, gives captions and translations, starts again after a crash, stops, and is removed as described above. Not covered: the question for
 administrator rights, which only a person can answer, and a restart of the PC.
 
-The test at the end of setup covers the first two on your PC. If it fails, please [open an issue](../../../../issues) with the message and the last lines of
+The test at the end of setup shows whether both models work on your PC. If it fails, please [open an issue](../../../../issues) with the message and the last lines of
 `server\logs\llm.log`.

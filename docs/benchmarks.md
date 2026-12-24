@@ -25,6 +25,8 @@ Graphics: NVIDIA GeForce RTX 5080, Intel(R) Graphics. Windows 11 (build 26100). 
 | Cohere Transcribe 2 Nano | Intel(R) Graphics | 4.5 (3.1–6.1) | 2.8 (1.5–4.2) | 5.2 (3.2–7.5) | 9.4 (5.4–13.9) | 0.58 s (1.1 s) | 18× |
 | Whisper small (server) | processor | 6.5 (4.8–8.2) | 6.3 (4.9–8.0) | 13.6 (10.8–16.7) | 19.6 (14.8–24.5) | 1.2 s (1.5 s) | 9× |
 | Whisper large-v3-turbo (server) | processor | 4.9 (3.5–6.3) | 3.0 (1.9–4.4) | 4.8 (3.4–6.5) | 9.6 (5.7–14.1) | 3.7 s (4.4 s) | 3× |
+| Whisper large-v3-turbo (server) | NVIDIA GeForce RTX 5080 | 4.6 (3.2–6.0) | 3.1 (1.9–4.5) | 4.6 (3.2–6.3) | 9.4 (5.4–14.1) | 0.17 s (0.27 s) | 61× |
+| Whisper small (server) | NVIDIA GeForce RTX 5080 | 6.3 (4.6–8.1) | 5.8 (4.4–7.5) | 12.8 (10.3–15.6) | 19.9 (14.8–25.1) | 0.22 s (0.36 s) | 50× |
 
 **Translation.** chrF from 0 to 100, higher is better. In brackets the 95 % interval.
 
@@ -34,6 +36,8 @@ Graphics: NVIDIA GeForce RTX 5080, Intel(R) Graphics. Windows 11 (build 26100). 
 | Hy-MT3 1.8B | Intel(R) Graphics | 36.1 (33.7–39.3) | 30.8 (28.4–33.8) | 28.1 (26.0–30.1) | 57.3 (54.9–59.8) | 2.0 s (3.5 s) |
 | Gemma 4 E4B (server) | processor | 39.4 (36.4–42.6) | 32.1 (29.4–34.6) | 29.7 (27.5–32.0) | 58.9 (56.5–61.7) | 2.5 s (4.8 s) |
 | Hy-MT3 1.8B (server) | processor | 36.2 (33.8–39.3) | 30.8 (28.4–33.7) | 28.2 (26.2–30.2) | 57.2 (54.9–59.7) | 1.1 s (2.0 s) |
+| Gemma 4 E4B (server) | NVIDIA GeForce RTX 5080 | 41.1 (38.1–44.2) | 32.4 (30.1–35.2) | 30.1 (27.8–32.1) | 59.9 (57.6–62.5) | 0.25 s (0.44 s) |
+| Hy-MT3 1.8B (server) | NVIDIA GeForce RTX 5080 | 36.3 (33.8–39.5) | 30.7 (28.2–33.5) | 28.1 (26.1–30.0) | 57.2 (54.7–59.8) | 0.12 s (0.22 s) |
 
 **Live.** Speech played in real time through the whole app: from the end of a sentence to the text in the window.
 
@@ -52,8 +56,8 @@ Graphics: NVIDIA GeForce RTX 5080, Intel(R) Graphics. Windows 11 (build 26100). 
 - **Translation.** chrF compares pieces of up to six characters with one human translation. There are many right translations, so even a very good
   one rarely gets more than 60, and Korean endings lower the value further. It is good for comparing models with each other and for noticing when
   one got worse.
-- **Models of the server** ran on the processor here, Whisper with the `int8` setting. They are made for graphics cards, where the server uses `float16`
-  and answers much sooner; that has not been measured with this version.
+- **Models of the server** are made for graphics cards, where Whisper uses `float16`. On the processor it uses `int8`; the accuracy is about the same, the
+  time is not.
 - **Intervals.** With 50 recordings for each language, a difference is only real when the intervals barely touch.
 
 ## How it is measured

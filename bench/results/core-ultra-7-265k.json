@@ -395,6 +395,152 @@
    "p95_ms": 1970,
    "count": 400,
    "memory_mb": {}
+  },
+  {
+   "what": "server-gemma",
+   "device": "NVIDIA GeForce RTX 5080",
+   "date": "2026-12-24",
+   "kind": "translation",
+   "chrf": {
+    "en-ko": {
+     "value": 41.14,
+     "low": 38.1,
+     "high": 44.18,
+     "count": 100
+    },
+    "ja-ko": {
+     "value": 32.39,
+     "low": 30.06,
+     "high": 35.18,
+     "count": 100
+    },
+    "zh-ko": {
+     "value": 30.08,
+     "low": 27.76,
+     "high": 32.1,
+     "count": 100
+    },
+    "ko-en": {
+     "value": 59.91,
+     "low": 57.62,
+     "high": 62.47,
+     "count": 100
+    }
+   },
+   "median_ms": 250,
+   "p95_ms": 437,
+   "count": 400,
+   "memory_mb": {}
+  },
+  {
+   "what": "server-hy-mt3",
+   "device": "NVIDIA GeForce RTX 5080",
+   "date": "2026-12-24",
+   "kind": "translation",
+   "chrf": {
+    "en-ko": {
+     "value": 36.3,
+     "low": 33.84,
+     "high": 39.48,
+     "count": 100
+    },
+    "ja-ko": {
+     "value": 30.68,
+     "low": 28.24,
+     "high": 33.54,
+     "count": 100
+    },
+    "zh-ko": {
+     "value": 28.07,
+     "low": 26.06,
+     "high": 30.0,
+     "count": 100
+    },
+    "ko-en": {
+     "value": 57.25,
+     "low": 54.73,
+     "high": 59.8,
+     "count": 100
+    }
+   },
+   "median_ms": 125,
+   "p95_ms": 219,
+   "count": 400,
+   "memory_mb": {}
+  },
+  {
+   "what": "server-turbo",
+   "device": "NVIDIA GeForce RTX 5080",
+   "date": "2026-12-24",
+   "kind": "speech",
+   "error_rate": {
+    "en": {
+     "value": 4.58,
+     "low": 3.2,
+     "high": 6.01,
+     "count": 50
+    },
+    "ko": {
+     "value": 3.12,
+     "low": 1.89,
+     "high": 4.53,
+     "count": 50
+    },
+    "ja": {
+     "value": 4.62,
+     "low": 3.21,
+     "high": 6.3,
+     "count": 50
+    },
+    "zh": {
+     "value": 9.42,
+     "low": 5.42,
+     "high": 14.06,
+     "count": 50
+    }
+   },
+   "median_ms": 172,
+   "p95_ms": 265,
+   "count": 200,
+   "memory_mb": {},
+   "times_faster_than_speech": 61.4
+  },
+  {
+   "what": "server-small",
+   "device": "NVIDIA GeForce RTX 5080",
+   "date": "2026-12-24",
+   "kind": "speech",
+   "error_rate": {
+    "en": {
+     "value": 6.26,
+     "low": 4.57,
+     "high": 8.1,
+     "count": 50
+    },
+    "ko": {
+     "value": 5.85,
+     "low": 4.38,
+     "high": 7.55,
+     "count": 50
+    },
+    "ja": {
+     "value": 12.8,
+     "low": 10.29,
+     "high": 15.57,
+     "count": 50
+    },
+    "zh": {
+     "value": 19.87,
+     "low": 14.77,
+     "high": 25.07,
+     "count": 50
+    }
+   },
+   "median_ms": 218,
+   "p95_ms": 359,
+   "count": 200,
+   "memory_mb": {},
+   "times_faster_than_speech": 50.4
   }
  ]
 }

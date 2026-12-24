@@ -38,7 +38,7 @@ installation, write full paths into `whisper_model`, `llm_model` and `llama_serv
 | `max_utt_sec` | `12` | Longest sentence, 2 to 28 seconds. |
 | `interim_sec` | `1` | How often the sentence in progress is recognized for the live line. `0`: no live lines. |
 | `merge_window_sec` | `4` | A sentence without a full stop is translated again together with the next one if that ends within this time. |
-| `idle_unload_sec` | `600` | After this long without work, the models leave the graphics card. `0`: they stay. |
+| `idle_unload_sec` | `600` | After this long without work, the models leave the graphics card. `0`: they stay. Coming back takes seconds, from a hard disk up to a minute. |
 | `log_dir` | `logs` next to the file | Folder for the logs. |
 | `suggested` | | A note that setup keeps for itself: what suited the hardware the last time. |
 

@@ -119,7 +119,7 @@ def _processor(hw: Hardware, why: str) -> Choice:
 
 
 def memory_needed(speech_compute: str, translation_model: str) -> int:
-    """MB on the graphics card, measured for turbo in float16 and Gemma; the others are estimates."""
+    """MB on the graphics card. Measured: 6302 for turbo and Gemma, 5274 with int8, 3316 for small and Hy-MT3."""
     return (1600 if "int8" in speech_compute else 2400) + (1900 if "hy-mt" in translation_model.lower() else 3900)
 
 

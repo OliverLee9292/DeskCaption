@@ -122,9 +122,8 @@ The limits count per PC, so one PC with a problem does not delay the others.
 
 ## How many PCs
 
-One RTX 5080 served 5 PCs with translation at once: 0.66 s from a finished sentence to its translation in the middle case, with speech
-recognition busy 45 % of the time. This was measured with the private version before the first public one; version 2.0 has not been measured on a
-graphics card yet. `max_sessions` is 8 at first. More numbers are in [benchmarks.md](../benchmarks.md). Measure your own server, with a copy of the source code:
+One RTX 5080 served 8 PCs with translation at once: 0.44 s from a finished sentence to its translation in the middle case, 1.2 s in 95 of 100. `max_sessions`
+is 8 at first. More numbers are in [benchmarks.md](../benchmarks.md). Measure your own server, with a copy of the source code:
 
 ```powershell
 deskcaption-server invite --name loadtest
