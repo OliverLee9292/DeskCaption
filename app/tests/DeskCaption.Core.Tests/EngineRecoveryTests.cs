@@ -152,7 +152,7 @@ namespace DeskCaption.Tests
             loaded.SetResult(true);
             rec.UntilCount(CaptionEventKind.Final, 2);
             rec.Until(r => r.Of(CaptionEventKind.Translation).Any(t => t.Ids.Contains(2)), "the second part");
-            Assert.Equal(joined ? new[] { 1, 2 } : new[] { 2 }, rec.Of(CaptionEventKind.Translation).Last().Ids);
+            Assert.Equal(joined ? new[] { 1, 2 } : new[] { 2 }, rec.Of(CaptionEventKind.Translation).Last(t => t.Ids.Contains(2)).Ids);
         }
 
         [Theory]
