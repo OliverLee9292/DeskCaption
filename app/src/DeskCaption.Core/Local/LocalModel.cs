@@ -272,7 +272,9 @@ namespace DeskCaption.Local
 
         /// How long to wait for an answer. Loading 5 GB again took 46 seconds from a hard disk: that is no reason to stop the program.
         internal static TimeSpan Patience(TimeSpan timeout, TimeSpan sinceAnswer) =>
-            sinceAnswer.TotalSeconds < 0.95 * SleepAfter ? timeout : TimeSpan.FromTicks(Math.Max(timeout.Ticks, TimeSpan.FromMinutes(3).Ticks));
+            sinceAnswer.TotalSeconds < 0.95 * SleepAfter
+                ? timeout
+                : TimeSpan.FromTicks(Math.Max(timeout.Ticks, TimeSpan.FromMinutes(3).Ticks));
 
         /// One request; the server is started, or restarted after a crash, as needed.
         public async Task<Dictionary<string, object>> SendAsync(string path, Func<HttpContent> body, TimeSpan timeout, CancellationToken ct)
