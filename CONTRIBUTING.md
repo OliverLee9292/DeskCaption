@@ -115,7 +115,9 @@ says whether the new one is worse in a language.
 - **Style.** Short, simple code. Comments are in plain English and say why, not what. No warnings. `tools\dotnet\dotnet.exe csharpier format app` formats
   the C# code, `ruff format` the Python code, and GitHub checks that it was done.
 - **Tests.** A fix comes with a test that fails without it. A new function comes with tests.
-- **Packages.** `packages.lock.json` and `requirements*.txt` hold versions with hashes. Commit them together with a change of packages.
+- **Packages.** `packages.lock.json` and `requirements*.txt` hold versions with hashes. Commit them together with a change of packages. After a new
+  version in a `.csproj`, run `tools\dotnet\dotnet.exe restore --force-evaluate` in every folder with a `packages.lock.json`. The first lines of each
+  `requirements*.txt` have the command that writes it; `--upgrade` takes the newest versions. Take a version that is at least a week old.
 - Add a line to the top section of [CHANGELOG.md](CHANGELOG.md) if users or administrators notice the change.
 
 ## No secrets, no private data
