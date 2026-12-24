@@ -45,11 +45,16 @@ jobs:
           $section = "(?ms)^## \[$([regex]::Escape($version))\][^\n]*\n(.*?)(?=^## \[|\z)"
           if ((Get-Content CHANGELOG.md -Raw) -notmatch $section) { throw "CHANGELOG.md has no section for $version" }
           New-Item -ItemType Directory -Force artifacts | Out-Null
+          $home_page = "https://github.com/$env:GITHUB_REPOSITORY"
+          $files, $guide = "$home_page/releases/download/$env:GITHUB_REF_NAME", "$home_page/blob/$env:GITHUB_REF_NAME/docs"
           @(
             '| | English | 한국어 |'
             '|---|---|---|'
-            '| **For one PC** | `DeskCaption-Personal-en.exe` | `DeskCaption-Personal-ko.exe` |'
-            '| **Server for a team** | `DeskCaption-Server-en.zip` | `DeskCaption-Server-ko.zip` |'
+            "| **For one PC** · 개인용 | [DeskCaption-Personal-en.exe]($files/DeskCaption-Personal-en.exe) | [DeskCaption-Personal-ko.exe]($files/DeskCaption-Personal-ko.exe) |"
+            "| **Server for a team** · 서버용 | [DeskCaption-Server-en.zip]($files/DeskCaption-Server-en.zip) | [DeskCaption-Server-ko.zip]($files/DeskCaption-Server-ko.zip) |"
+            ''
+            "Not signed yet, so the browser and Windows ask before they open it: [what to click]($guide/en/personal.md#if-the-browser-or-windows-stops-the-file)."
+            "아직 서명이 없어 브라우저와 Windows가 먼저 막습니다: [누를 단추]($guide/ko/personal.md#브라우저나-windows가-파일을-막을-때)."
             ''
             $Matches[1].Trim()
             ''
@@ -77,10 +82,10 @@ jobs:
           $syft = Join-Path $env:RUNNER_TEMP 'syft/syft.exe'
           $version = $env:GITHUB_REF_NAME.Substring(1)
           & $syft scan dir:app/src/DeskCaption --exclude ./bin/** --exclude ./obj/** `
-            --source-name DeskCaption --source-version $version -o spdx-json=artifacts/release/DeskCaption-app.spdx.json
+            --source-name DeskCaption --source-version $version -o spdx-json=artifacts/release/sbom-app.spdx.json
           if ($LASTEXITCODE -ne 0) { throw 'syft failed' }
           & $syft scan file:server/requirements.txt --source-name DeskCaption-Server --source-version $version `
-            -o spdx-json=artifacts/release/DeskCaption-server.spdx.json
+            -o spdx-json=artifacts/release/sbom-server.spdx.json
           if ($LASTEXITCODE -ne 0) { throw 'syft failed' }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -106,7 +111,9 @@ jobs:
           path: files
       - run: sha256sum -c SHA256SUMS.txt
         working-directory: files/release
-      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+      # GitHub stores attestations of public repositories only; a rehearsal in a private one goes on without
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-checksums: files/release/SHA256SUMS.txt
       - name: Draft release
@@ -117,4 +124,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
             --title "DeskCaption ${GITHUB_REF_NAME#v}" --notes-file notes.md \
             release/DeskCaption-Personal-en.exe release/DeskCaption-Personal-ko.exe release/DeskCaption-Server-en.zip \
-            release/DeskCaption-Server-ko.zip release/SHA256SUMS.txt release/DeskCaption-app.spdx.json release/DeskCaption-server.spdx.json
+            release/DeskCaption-Server-ko.zip release/SHA256SUMS.txt release/sbom-app.spdx.json release/sbom-server.spdx.json
