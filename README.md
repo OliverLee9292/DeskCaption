@@ -63,8 +63,8 @@ downloaded. [Guide for one PC](docs/en/personal.md)
 
 Anna opens the app in that folder and clicks **Connect**. [Guide for the server](docs/en/server.md)
 
-> Version 2.0 of the server has been tested with real models on a processor. On a graphics card only its private predecessor has run, for a month.
-> Setup tries everything on your card before it finishes. [What was tested](docs/en/server.md#what-was-tested)
+> Version 2.0 of the server was tested with real models on an NVIDIA RTX 5080 and on a processor. With 8 PCs at once, a translation came 0.44 seconds after
+> the sentence in the middle case. Setup ends with a test of the models on your own hardware. [What was tested and what was not](docs/en/server.md#what-was-tested)
 
 ## Why DeskCaption
 
