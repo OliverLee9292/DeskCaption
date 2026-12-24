@@ -298,7 +298,8 @@ namespace DeskCaption.Ui
         // ---------------- 1: where ----------------
 
         string place; // "local", "api", "team" or ""
-        bool translate;
+        bool translate; // with models on this PC; off at first where that would be slow
+        bool? translateChosen; // what the user said in this setup
         Suggestion Standard => Suggestions.Standard(backend.Hardware, backend.Catalog, s.SpokenLanguage);
 
         long SizeOf(Suggestion x, bool withTranslation) =>
@@ -435,7 +436,7 @@ namespace DeskCaption.Ui
             page.Children.Add(Row(T.TranslateInto, target));
             page.Children.Add(Check(T.TranslateToo, "translateToo", translate, on =>
                 {
-                    translate = on;
+                    translateChosen = translate = on;
                     Go(SetupStep.Models);
                 }));
 
@@ -635,7 +636,8 @@ namespace DeskCaption.Ui
                         : s.Speech.Clone();
             if (textModel == null)
                 textModel = s.Translation.Provider == Providers.Custom ? s.Translation.Model : "";
-            bool alsoTranslate = translate;
+            // a service translates as fast for a slow PC
+            bool alsoTranslate = translateChosen ?? (s.Mode == AppMode.NotSetUp || s.Translate);
             StackPanel address = new StackPanel(),
                 keyBox = new StackPanel(),
                 form = Stack(address, keyBox);
@@ -726,7 +728,8 @@ namespace DeskCaption.Ui
             target.IsEnabled = alsoTranslate;
             var both = Check(T.ApiTranslate, "apiTranslate", alsoTranslate, on =>
             {
-                target.IsEnabled = translate = alsoTranslate = on;
+                target.IsEnabled = alsoTranslate = on;
+                translateChosen = translate = on;
                 Form();
             });
             both.Margin = new Thickness(0, 10, 0, 2);

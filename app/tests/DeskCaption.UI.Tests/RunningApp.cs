@@ -212,7 +212,7 @@ namespace DeskCaption.Tests
                 if (Process.HasExited)
                     throw new ShouldAssertException($"the app ended (exit code {Process.ExitCode}) while waiting for {what}\n{Log}");
                 if (clock.Elapsed.TotalSeconds > seconds)
-                    throw new ShouldAssertException($"{what} did not appear in {seconds} s\n{Log}");
+                    throw new ShouldAssertException($"{what} did not appear in {seconds} s\nwindows: {string.Join(", ", Titles())}\n{Log}");
                 Thread.Sleep(50);
             }
         }
@@ -255,6 +255,24 @@ namespace DeskCaption.Tests
             return l;
         }
 
+        List<string> Titles()
+        {
+            var l = new List<string>();
+            EnumWindows(
+                (h, _) =>
+                {
+                    GetWindowThreadProcessId(h, out int pid);
+                    if (pid == Process.Id && IsShown(h))
+                        l.Add(
+                            $"'{Read(h, GetWindowText)}' ({string.Join(" | ", Controls(h).Select(c => Read(c, GetWindowText)).Where(t => t.Length > 0))})"
+                        );
+                    return true;
+                },
+                IntPtr.Zero
+            );
+            return l;
+        }
+
         object Control(string text, int id, string kind)
         {
             object found = null;
@@ -276,13 +294,23 @@ namespace DeskCaption.Tests
 
         /// Presses a button of the question that contains the text: 1 = OK, 2 = Cancel.
         public void Answer(string text, int button) =>
-            PostMessage(
+            Press(
                 (IntPtr)WaitFor(() => Control(text, button, "Button"), text == null ? "the folder dialog" : $"a question with '{text}'"),
-                0xF5 /* click */
-                ,
-                IntPtr.Zero,
-                IntPtr.Zero
+                button
             );
+
+        /// What the dialog gets after a click. The click itself (BM_CLICK) can fail while another window is the active one.
+        static void Press(IntPtr control, int id) =>
+            PostMessage(
+                GetParent(control),
+                0x111 /* WM_COMMAND */
+                ,
+                (IntPtr)id,
+                control
+            );
+
+        [DllImport("user32.dll")]
+        static extern IntPtr GetParent(IntPtr hwnd);
 
         public void WaitForQuestion(string text) => WaitFor(() => Control(text, 2, "Button"), $"a question with '{text}'");
 
