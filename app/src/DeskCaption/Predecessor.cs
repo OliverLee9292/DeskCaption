@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Linq;
 using System.Threading;
 using DeskCaption.Platform;
 
@@ -28,8 +27,7 @@ namespace DeskCaption
                     if (!Installer.Close(p, 10))
                         return;
                 if (!Installer.Portable)
-                    // one of the same name leads here by now
-                    foreach (var name in new[] { "자막 번역", "LAN Caption" }.Where(n => n != T.AppName))
+                    foreach (var name in new[] { "자막 번역", "LAN Caption" })
                     foreach (var f in new[] { Environment.SpecialFolder.DesktopDirectory, Environment.SpecialFolder.Programs })
                         File.Delete(Path.Combine(Environment.GetFolderPath(f), name + ".lnk"));
                 foreach (

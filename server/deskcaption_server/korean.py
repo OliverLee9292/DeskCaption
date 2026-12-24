@@ -5,7 +5,7 @@ KOREAN = {
     # cli.py
     "error: {}": "오류: {}",
     "stopped": "중단했습니다",
-    "Team server of DeskCaption.": "자막 번역(DeskCaption) 팀 서버",
+    "Team server of DeskCaption.": "모두의 자막(DeskCaption) 팀 서버",
     "settings file (default: server/config.json of this copy, or DESKCAPTION_CONFIG)": "설정 파일(기본값: 이 폴더의 server/config.json 또는 DESKCAPTION_CONFIG)",
     "download, configure and test everything; safe to run again": "내려받기, 설정, 시험을 한 번에 합니다. 여러 번 실행해도 됩니다",
     "address the other PCs reach this one at": "다른 PC가 이 PC에 접속할 때 쓰는 주소",

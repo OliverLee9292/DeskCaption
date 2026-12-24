@@ -359,7 +359,7 @@ namespace DeskCaption
 
             if (!Portable) // a portable copy has none, and must not take those of an installed app
             {
-                foreach (var name in new[] { "자막 번역.lnk", "DeskCaption.lnk" })
+                foreach (var name in new[] { "모두의 자막.lnk", "DeskCaption.lnk" })
                 foreach (var f in new[] { Environment.SpecialFolder.DesktopDirectory, Environment.SpecialFolder.Programs })
                     Try(() => File.Delete(Path.Combine(Environment.GetFolderPath(f), name)));
                 StartWithWindows(false);

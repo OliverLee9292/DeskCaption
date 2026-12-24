@@ -204,7 +204,7 @@ namespace DeskCaption.Tests
 
         [Theory]
         [InlineData("en", true, "DeskCaption", "DeskCaption-Personal-en.exe")]
-        [InlineData("ko", false, "자막 번역", "DeskCaption-Personal-ko.exe")]
+        [InlineData("ko", false, "모두의 자막", "DeskCaption-Personal-ko.exe")]
         public void Each_download_speaks_its_language_and_is_updated_by_the_same_download(
             string edition,
             bool english,
