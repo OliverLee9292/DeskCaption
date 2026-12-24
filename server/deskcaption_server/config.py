@@ -57,6 +57,11 @@ class Config:
         return self.folder.parent if self.folder.name == "server" else self.folder
 
     @property
+    def service_file(self) -> str:
+        """In the download there are files to double-click; a copy of the source code has only the scripts."""
+        return "install-service.cmd" if (self.root / "install-service.cmd").is_file() else r"scripts\install_service.ps1"
+
+    @property
     def address(self) -> str:
         return f"[{self.host_ip}]:{self.port}" if ":" in self.host_ip else f"{self.host_ip}:{self.port}"
 

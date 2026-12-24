@@ -256,7 +256,7 @@ def _connection(config: Config, before: Config, renew: bool, say: Say) -> None:
             tr(
                 "Run {} again to open the new port in the firewall. To close the old one, as administrator: "
                 'Remove-NetFirewallRule -DisplayName "DeskCaption {}"',
-                _service_file(config),
+                config.service_file,
                 before.port,
             )
         )
@@ -293,11 +293,6 @@ def _publish(config: Config, say: Say) -> None:
     if app.is_file() and (now is None or numbers(file_version(app.read_bytes())) > numbers(now.version)):
         publish(config, app)
         say(tr("The app for the team is published: every app offers it as an update."))
-
-
-def _service_file(config: Config) -> str:
-    """In the download there are files to double-click; a copy of the source code has only the scripts."""
-    return "install-service.cmd" if (config.root / "install-service.cmd").is_file() else r"scripts\install_service.ps1"
 
 
 def _next_steps(config: Config, say: Say) -> None:

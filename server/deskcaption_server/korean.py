@@ -127,7 +127,7 @@ KOREAN = {
     "port {} is free": "{}번 포트가 비어 있습니다",
     'Windows Firewall has the rule "DeskCaption {}"': "Windows 방화벽에 'DeskCaption {}' 규칙이 있습니다",
     "Windows Firewall has no rule for port {}, so other PCs may not get through": "Windows 방화벽에 {}번 포트 규칙이 없어 다른 PC가 접속하지 못할 수 있습니다",
-    "scripts\\install_service.ps1 as administrator, or let your security software allow the port": "관리자 권한으로 scripts\\install_service.ps1을 실행하거나 보안 프로그램에서 이 포트를 허용하십시오",
+    "{} as administrator, or let your security software allow the port": "관리자 권한으로 {} 파일을 실행하거나 보안 프로그램에서 이 포트를 허용하십시오",
     "{} does not exist": "{} 파일이 없습니다",
     "{}: not the expected content": "{}: 내용이 원본과 다릅니다",
     "everything runs on the processor, which suits one or two PCs": "모두 프로세서로 실행합니다. PC 한두 대에 알맞습니다",

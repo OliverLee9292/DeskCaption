@@ -117,7 +117,7 @@ def _network(config: Config, running: str) -> Iterator[Line]:
             yield (
                 "warn",
                 tr("Windows Firewall has no rule for port {}, so other PCs may not get through", config.port),
-                tr("scripts\\install_service.ps1 as administrator, or let your security software allow the port"),
+                tr("{} as administrator, or let your security software allow the port", config.service_file),
             )
 
 
