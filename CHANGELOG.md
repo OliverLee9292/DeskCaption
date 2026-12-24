@@ -3,7 +3,7 @@
 What users and administrators notice, newest version first. The form is that of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). App and server have the same version number.
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-24
 
 The first public release. The numbers start at 2.0.0 because version 1 was a private program.
 
