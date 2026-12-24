@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>DeskCaption</AssemblyName>
+    <RootNamespace>DeskCaption</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <AssemblyTitle>DeskCaption</AssemblyTitle>
+    <StartupObject>DeskCaption.Program</StartupObject>
+    <!-- owner/repo on GitHub whose releases the app offers as updates; empty in private builds = no update check -->
+    <UpdateRepository></UpdateRepository>
+    <!-- en or ko: the language of this download; empty = the one of Windows -->
+    <Edition></Edition>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DeskCaption.Core\DeskCaption.Core.csproj" />
+    <Resource Include="app.ico" />
+    <EmbeddedResource Include="..\..\..\LICENSE" LogicalName="LICENSE" />
+    <EmbeddedResource
+      Include="..\..\..\THIRD_PARTY_NOTICES.md"
+      LogicalName="THIRD_PARTY_NOTICES.md"
+    />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web" />
+    <!-- not used; the XAML compiler wants to see it -->
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="UIAutomationTypes" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>UpdateRepository</_Parameter1>
+      <_Parameter2>$(UpdateRepository)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>Edition</_Parameter1>
+      <_Parameter2>$(Edition)</_Parameter2>
+    </AssemblyAttribute>
+    <InternalsVisibleTo Include="DeskCaption.UI.Tests" />
+  </ItemGroup>
+  <!-- One file to hand out: the referenced libraries travel inside the exe and are loaded from there (Program.LoadEmbedded). -->
+  <Target Name="EmbedLibraries" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <EmbeddedResource
+        Include="@(ReferenceCopyLocalPaths)"
+        Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll'"
+        LogicalName="lib/%(ReferenceCopyLocalPaths.Filename).dll"
+      />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" />
+    </ItemGroup>
+  </Target>
+</Project>
