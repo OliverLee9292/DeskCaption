@@ -18,7 +18,7 @@
     <PackageReference Include="xunit.v3" Version="4.0.4" />
     <PackageReference Include="coverlet.MTP" Version="10.1.1" />
     <PackageReference Include="Shouldly" Version="4.3.0" />
-    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
     <!-- coverlet.MTP asks for an older one with known weaknesses -->
   </ItemGroup>
 </Project>
