@@ -19,9 +19,9 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+import av
 import numpy as np
 import websockets
-from faster_whisper.audio import decode_audio
 
 from deskcaption_server.invites import decode
 
@@ -30,7 +30,10 @@ RATE, STEP = 16000, 1600  # 100 ms per message, like the app
 
 def load(file: str) -> np.ndarray:
     """Any audio file, as loud as the app's automatic gain makes it, with a pause at the end."""
-    sound = decode_audio(file, sampling_rate=RATE)
+    with av.open(file) as container:
+        resampler = av.AudioResampler(format="fltp", layout="mono", rate=RATE)
+        frames = [part for frame in container.decode(audio=0) for part in resampler.resample(frame)] + resampler.resample(None)
+    sound = np.concatenate([frame.to_ndarray()[0] for frame in frames])
     sound = sound * min(1000.0, 0.5 / max(float(np.abs(sound).max()), 1e-5))
     return np.concatenate([sound * 32767, np.zeros(RATE)]).astype("<i2")
 
