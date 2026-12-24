@@ -96,9 +96,9 @@ jobs:
       - name: Unpack and install each of them
         if: github.event_name == 'pull_request'
         run: ./scripts/test_package.ps1
-      - name: The same, then set up a server with real models and connect to it
+      - name: The same, then set up a server with real models, connect to it, and run it as a Windows service
         if: github.event_name != 'pull_request'
-        run: ./scripts/test_package.ps1 -Download
+        run: ./scripts/test_package.ps1 -Download -Service
       - name: Install the personal app, start it, install over it, remove it
         run: ./scripts/test_install.ps1
 

@@ -18,11 +18,14 @@ The full test with the real downloads, about 2 GB.
 .PARAMETER Port
 Port of the server under test.
 
+.PARAMETER Service
+After the full test, also registers that server as a Windows service, uses it and removes it. Needs administrator rights.
+
 .EXAMPLE
 .\scripts\package.ps1; .\scripts\test_package.ps1
 #>
 [CmdletBinding()]
-param([string]$Models, [switch]$Download, [int]$Port = 18991)
+param([string]$Models, [switch]$Download, [int]$Port = 18991, [switch]$Service)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $release = Join-Path $root 'artifacts\release'
@@ -133,15 +136,15 @@ try {
         if ($code) { Get-Content $log -Encoding utf8 }
         Assert ($code -eq 0) 'setup gets the models, recognizes and translates a sentence'
 
-        $service = Start-Process $command -ArgumentList 'run' -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $folder 'run.log') `
+        $serving = Start-Process $command -ArgumentList 'run' -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $folder 'run.log') `
             -RedirectStandardError (Join-Path $folder 'run.err.log')
-        $running += $service
+        $running += $serving
         $python = Join-Path $i.Server 'server\.venv\Scripts\python.exe'
         $until = (Get-Date).AddMinutes(3)
         do {
             Start-Sleep 2
             & $command doctor --no-models *> (Join-Path $folder 'doctor.log')
-        } until ($LASTEXITCODE -eq 0 -or (Get-Date) -gt $until -or $service.HasExited)
+        } until ($LASTEXITCODE -eq 0 -or (Get-Date) -gt $until -or $serving.HasExited)
         Assert ($LASTEXITCODE -eq 0) 'doctor finds no problem while the server runs'
 
         $client = Join-Path $i.Server 'clients\김대리 A_B'
@@ -154,6 +157,11 @@ try {
         $sound = Get-ChildItem (Join-Path $i.Server 'server\deskcaption_server\assets') -Filter *.wav | Select-Object -First 1
         & $python (Join-Path $PSScriptRoot 'loadtest.py') 2 20 $sound.FullName --invite $code --patience 180 | Tee-Object (Join-Path $folder 'load.log')
         Assert ($LASTEXITCODE -eq 0) 'two simulated PCs get captions and translations'
+
+        if ($Service) {
+            & taskkill /t /f /pid $serving.Id *> $null
+            & (Join-Path $PSScriptRoot 'test_service.ps1') -Folder $i.Server -Invite $code
+        }
     }
     'All downloads work.'
 }

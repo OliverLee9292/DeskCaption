@@ -83,6 +83,8 @@ These need no graphics card and no models. How to run a real server is in the [g
 .\scripts\package.ps1                          # the four downloads and SHA256SUMS.txt in artifacts\release
 .\scripts\test_package.ps1                     # unpacks each one, draws every window, installs both servers
 .\scripts\test_package.ps1 -Download           # also gets the models, runs the Korean server and connects two simulated PCs to it
+# the same, then registers that server as a Windows service, lets it crash and removes it; as administrator, in a virtual machine
+.\scripts\test_package.ps1 -Download -Service
 .\scripts\test_install.ps1                     # installs, starts and removes the personal app; only on a PC that does not use it
 ```
 

@@ -1,5 +1,8 @@
 @echo off
+setlocal
 rem Invites somebody to use this server: makes a folder with the app and an invite, ready to hand out. Double-click it, or: invite.cmd Anna
+rem Started from PowerShell 7, Windows PowerShell would look for its commands in the folders of the other one and miss some.
+set "PSModulePath="
 if not exist "%~dp0scripts\invite.ps1" goto packed
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\invite.ps1" %*
 set "code=%errorlevel%"

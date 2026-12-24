@@ -1,5 +1,8 @@
 @echo off
+setlocal
 rem Makes the server start with Windows and opens its port in the firewall. Windows asks for administrator rights.
+rem Started from PowerShell 7, Windows PowerShell would look for its commands in the folders of the other one and miss some.
+set "PSModulePath="
 if not exist "%~dp0scripts\install_service.ps1" goto packed
 set "self=%~f0"
 set options=%*

@@ -1,5 +1,8 @@
 @echo off
+setlocal
 rem Installs the DeskCaption server, or updates it. Double-click it, or give it options: install.cmd --host 192.168.0.10 --yes
+rem Started from PowerShell 7, Windows PowerShell would look for its commands in the folders of the other one and miss some.
+set "PSModulePath="
 if not exist "%~dp0scripts\install_server.ps1" goto packed
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\install_server.ps1" %*
 set "code=%errorlevel%"
