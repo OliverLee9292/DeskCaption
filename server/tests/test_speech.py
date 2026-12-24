@@ -268,6 +268,19 @@ def test_whisper_engine(monkeypatch: pytest.MonkeyPatch, tmp_path: object) -> No
     assert WhisperEngine("x", "cpu").limit > WhisperEngine("x").limit >= 60
 
 
+@pytest.mark.parametrize(("sure", "kept"), [(-0.14, "It is all here."), (-0.9, "")])
+def test_a_sentence_the_careful_way_loses_is_heard_the_quick_way(sure: float, kept: str) -> None:
+    """Seen with a clear sentence of 12 seconds: the comparison of five versions ended with nothing, every time."""
+
+    def transcribe(audio: object, beam_size: int, **options: object) -> tuple[object, object]:
+        part = SimpleNamespace(text=" It is all here.", no_speech_prob=0.0, avg_logprob=sure)
+        return iter([] if beam_size > 1 else [part]), SimpleNamespace(language="en", language_probability=0.9)
+
+    engine = WhisperEngine("x")
+    engine.model = SimpleNamespace(transcribe=transcribe)
+    assert engine.transcribe(np.zeros(3 * RATE, np.float32), None, True).text == kept
+
+
 def test_cublas_is_loaded_from_nvidias_package(monkeypatch: pytest.MonkeyPatch, tmp_path: object) -> None:
     import ctypes
     import os

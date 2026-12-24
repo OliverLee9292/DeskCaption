@@ -85,6 +85,9 @@ def _collapse_repeats(text: str) -> str:
 # ---------------- Whisper ----------------
 
 
+SURE = -0.5  # mean log probability of the words; clear speech has about -0.2
+
+
 class WhisperEngine:
     def __init__(self, model: str, device: str = "cuda", compute: str = "") -> None:
         self.model_name, self.device = model, device
@@ -104,9 +107,13 @@ class WhisperEngine:
         self.model.transcribe(np.zeros(RATE, np.float32), language="en")  # the first run compiles and allocates
 
     def transcribe(self, audio: Samples, language: str | None, careful: bool) -> Transcript:
-        options = {"beam_size": 5} if careful else {"beam_size": 1, "temperature": 0.0}  # without retries at other temperatures
-        parts, info = self.model.transcribe(audio, language=language, vad_filter=False, condition_on_previous_text=False, **options)
+        options = {"language": language, "vad_filter": False, "condition_on_previous_text": False}
+        quick = {"beam_size": 1, "temperature": 0.0}  # without retries at other temperatures
+        parts, info = self.model.transcribe(audio, **options, **({"beam_size": 5} if careful else quick))
         parts = list(parts)
+        if careful and not parts:  # comparing five versions can end with none of them for a sentence that the quick way hears well
+            parts, info = self.model.transcribe(audio, **options, **quick)
+            parts = [p for p in parts if p.avg_logprob > SURE]
         silent = parts and all(p.no_speech_prob > 0.6 and p.avg_logprob < -1.0 for p in parts)
         text = "" if silent else clean(" ".join(p.text for p in parts), len(audio) / RATE)
         return Transcript(text, info.language, info.language_probability)
